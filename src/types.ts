@@ -26,6 +26,7 @@ export interface T0Origin {
 
 export interface ParsedStats {
   melee_hit: number;
+  ranged_hit?: number;
   spell_hit: number;
   all_hit: number;
   crit: number;
@@ -59,10 +60,12 @@ export interface ItemRecord {
   weapon_speed: string;
   weapon_dps: string;
   armor_text: string;
+  block_text?: string;
   white_stats: string[];
   durability: string;
   classes_text: string;
   req_level: number;
+  extra_reqs?: string[];
   green_effects: string[];
   set_name: string;
   set_pieces: { id: number; name: string }[];

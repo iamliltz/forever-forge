@@ -54,6 +54,7 @@ export const ItemTooltipCard: React.FC<ItemTooltipCardProps> = ({
       )}
       {item.weapon_dps && <div className="tt-white">{item.weapon_dps}</div>}
       {item.armor_text && <div className="tt-white">{item.armor_text}</div>}
+      {item.block_text && <div className="tt-white">{item.block_text}</div>}
 
       {item.white_stats.map((st, idx) => (
         <div key={idx} className="tt-white">
@@ -69,6 +70,12 @@ export const ItemTooltipCard: React.FC<ItemTooltipCardProps> = ({
       {item.req_level === 0 && item.req_level_category === 'profession_boe' && (
         <div className="tt-white">需要工程学（270）</div>
       )}
+      {item.extra_reqs &&
+        item.extra_reqs.map((req, idx) => (
+          <div key={idx} className="tt-white">
+            {req}
+          </div>
+        ))}
 
       {item.green_effects.map((eff, idx) => (
         <div key={idx} className="tt-green">

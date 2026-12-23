@@ -823,8 +823,26 @@ export const App: React.FC = () => {
             </div>
 
             <div className="spec-priority-strip">
-              <b>核心属性优先级：</b>
-              {activeSpec.stat_priority.priority_text || '见属性与命中核算页'}
+              <div>
+                <b>核心属性优先级：</b>
+                {activeSpec.stat_priority.priority_text || '见属性与命中核算页'}
+              </div>
+              {(() => {
+                if (facData.cap_audit.hit_kind !== 'spell_hit') return null;
+                const pen = activeSpec.stat_priority.weights.find(
+                  (w) => w.stat_key === 'spell_penetration' || w.stat_cn === '法术穿透'
+                );
+                const hit = activeSpec.stat_priority.weights.find(
+                  (w) => w.stat_key === 'hit' || w.stat_cn === '命中'
+                );
+                if (!pen || !hit || pen.value <= 0 || hit.value <= 0) return null;
+                const ratio = (hit.value / pen.value).toFixed(1);
+                return (
+                  <div style={{ marginTop: 4, fontSize: 11.5, color: 'var(--ink-secondary)' }}>
+                    口径说明：按同词条预算性价比排序；按单点换算，未满 17% 上限前 1% 命中（{hit.value} EP）≈ {ratio} 点法术穿透（{pen.value} EP/点）
+                  </div>
+                );
+              })()}
             </div>
 
             <div className="hero-quick-stats">

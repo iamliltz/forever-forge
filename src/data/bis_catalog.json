@@ -2030,7 +2030,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 8.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 6,
             "breakdown": [
               {
                 "slot": "head",
@@ -2153,6 +2153,54 @@
                 "item_id": 18722,
                 "name_cn": "死亡之握",
                 "value": 0.5
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 22651,
+                "name_cn": "护卫的板甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 22673,
+                "name_cn": "护卫的链甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 13967,
+                "name_cn": "唤风者胫甲",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 14616,
+                "name_cn": "血链战靴",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 18323,
+                "name_cn": "萨特强弓",
+                "value": 1.0
               }
             ]
           },
@@ -3029,7 +3077,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 8.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 6,
             "breakdown": [
               {
                 "slot": "head",
@@ -3152,6 +3200,54 @@
                 "item_id": 18722,
                 "name_cn": "死亡之握",
                 "value": 0.5
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 22672,
+                "name_cn": "哨兵的板甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 22748,
+                "name_cn": "哨兵的链甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 13967,
+                "name_cn": "唤风者胫甲",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 14616,
+                "name_cn": "血链战靴",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 18323,
+                "name_cn": "萨特强弓",
+                "value": 1.0
               }
             ]
           },
@@ -4190,7 +4286,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "head",
@@ -4297,6 +4393,38 @@
                 "item_id": 22651,
                 "name_cn": "护卫的板甲护腿",
                 "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 284102,
+                "name_cn": "无魂骑手的印戒",
+                "value": 0.5
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 284102,
+                "name_cn": "无魂骑手的印戒",
+                "value": 0.5
               }
             ]
           },
@@ -5243,7 +5371,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "head",
@@ -5349,6 +5477,22 @@
                 "rank": "alt2",
                 "item_id": 22672,
                 "name_cn": "哨兵的板甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
                 "value": 1.0
               }
             ]
@@ -6441,7 +6585,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 0.7,
             "total_gear_expertise": 1.1,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 45,
             "breakdown": [
               {
                 "slot": "feet",
@@ -7295,7 +7439,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 0.7,
             "total_gear_expertise": 1.1,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 45,
             "breakdown": [
               {
                 "slot": "feet",
@@ -8220,7 +8364,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 8.0,
             "total_gear_expertise": 2.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 6,
             "breakdown": [
               {
                 "slot": "head",
@@ -8343,6 +8487,38 @@
                 "item_id": 272408,
                 "name_cn": "切喉者的印记",
                 "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt2",
+                "item_id": 19120,
+                "name_cn": "卫兵队长符文",
+                "value": 0.7
               }
             ]
           },
@@ -9346,7 +9522,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 8.0,
             "total_gear_expertise": 2.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 6,
             "breakdown": [
               {
                 "slot": "head",
@@ -9469,6 +9645,54 @@
                 "item_id": 22753,
                 "name_cn": "哨兵的板层腿甲",
                 "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 22672,
+                "name_cn": "哨兵的板甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272408,
+                "name_cn": "切喉者的印记",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt2",
+                "item_id": 270275,
+                "name_cn": "净化过的邪枝徽章",
+                "value": 0.7
               }
             ]
           },
@@ -10618,7 +10842,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -11548,7 +11772,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -12626,7 +12850,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 1.3,
             "total_gear_expertise": 1.2,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 38,
             "breakdown": [
               {
                 "slot": "back",
@@ -13636,7 +13860,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 1.3,
             "total_gear_expertise": 1.2,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 38,
             "breakdown": [
               {
                 "slot": "back",
@@ -14750,7 +14974,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 4.0,
             "total_gear_expertise": 1.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "back",
@@ -14848,6 +15072,38 @@
                 "rank": "alt2",
                 "item_id": 13142,
                 "name_cn": "黑龙束带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 12963,
+                "name_cn": "剑圣护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 14616,
+                "name_cn": "血链战靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
                 "value": 1.0
               }
             ]
@@ -15955,7 +16211,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 5.0,
             "total_gear_expertise": 2.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 6,
             "breakdown": [
               {
                 "slot": "head",
@@ -17281,9 +17537,9 @@
             "hit_label": "物理命中",
             "cap_target": 8.0,
             "hit_cap_text_en": "8% 命中上限。",
-            "total_gear_hit": 4.8,
+            "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -17291,6 +17547,14 @@
                 "item_id": 16708,
                 "name_cn": "迅影肩甲",
                 "value": 0.2,
+                "stat": "命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 13255,
+                "name_cn": "精准手套",
+                "value": 3.0,
                 "stat": "命中"
               },
               {
@@ -17365,6 +17629,14 @@
                 "rank": "alt2",
                 "item_id": 22232,
                 "name_cn": "神射手束带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 17754,
+                "name_cn": "恶魔欺诈者护腿",
                 "value": 1.0
               },
               {
@@ -18245,9 +18517,9 @@
             "hit_label": "物理命中",
             "cap_target": 8.0,
             "hit_cap_text_en": "8% 命中上限。",
-            "total_gear_hit": 4.8,
+            "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -18255,6 +18527,14 @@
                 "item_id": 16708,
                 "name_cn": "迅影肩甲",
                 "value": 0.2,
+                "stat": "命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 13255,
+                "name_cn": "精准手套",
+                "value": 3.0,
                 "stat": "命中"
               },
               {
@@ -18329,6 +18609,14 @@
                 "rank": "alt2",
                 "item_id": 22232,
                 "name_cn": "神射手束带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 17754,
+                "name_cn": "恶魔欺诈者护腿",
                 "value": 1.0
               },
               {
@@ -19342,9 +19630,9 @@
             "hit_label": "物理命中",
             "cap_target": 8.0,
             "hit_cap_text_en": "8% 命中上限。",
-            "total_gear_hit": 5.8,
+            "total_gear_hit": 9.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -19359,6 +19647,22 @@
                 "slot_cn": "胸部",
                 "item_id": 12757,
                 "name_cn": "嗜血胸甲",
+                "value": 1.0,
+                "stat": "命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 13255,
+                "name_cn": "精准手套",
+                "value": 3.0,
+                "stat": "命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 17754,
+                "name_cn": "恶魔欺诈者护腿",
                 "value": 1.0,
                 "stat": "命中"
               },
@@ -19459,6 +19763,38 @@
                 "item_id": 272406,
                 "name_cn": "导魔师的戒指",
                 "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 280056,
+                "name_cn": "焰斩新月斧",
+                "value": 1.5
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 280020,
+                "name_cn": "密林步枪",
+                "value": 0.5
               }
             ]
           },
@@ -20336,9 +20672,9 @@
             "hit_label": "物理命中",
             "cap_target": 8.0,
             "hit_cap_text_en": "8% 命中上限。",
-            "total_gear_hit": 5.8,
+            "total_gear_hit": 9.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -20353,6 +20689,22 @@
                 "slot_cn": "胸部",
                 "item_id": 12757,
                 "name_cn": "嗜血胸甲",
+                "value": 1.0,
+                "stat": "命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 13255,
+                "name_cn": "精准手套",
+                "value": 3.0,
+                "stat": "命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 17754,
+                "name_cn": "恶魔欺诈者护腿",
                 "value": 1.0,
                 "stat": "命中"
               },
@@ -20453,6 +20805,38 @@
                 "item_id": 272406,
                 "name_cn": "导魔师的戒指",
                 "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 280056,
+                "name_cn": "焰斩新月斧",
+                "value": 1.5
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 280020,
+                "name_cn": "密林步枪",
+                "value": 0.5
               }
             ]
           },
@@ -21494,7 +21878,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 2.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "feet",
@@ -22525,7 +22909,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 2.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "feet",
@@ -23686,7 +24070,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 3.1,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -23745,6 +24129,14 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 17754,
+                "name_cn": "恶魔欺诈者护腿",
+                "value": 1.0
               },
               {
                 "slot": "feet",
@@ -24698,7 +25090,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 3.1,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -24757,6 +25149,14 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 17754,
+                "name_cn": "恶魔欺诈者护腿",
+                "value": 1.0
               },
               {
                 "slot": "feet",
@@ -25803,7 +26203,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 1.5,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "finger2",
@@ -26763,7 +27163,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 1.5,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "finger2",
@@ -27885,7 +28285,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -28016,6 +28416,62 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "wrist",
+                "slot_cn": "手腕",
+                "rank": "alt2",
+                "item_id": 274599,
+                "name_cn": "誓缚护腕",
+                "value": 0.9
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226827,
+                "name_cn": "暗幕短裤",
+                "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 18323,
+                "name_cn": "萨特强弓",
+                "value": 1.0
               }
             ]
           },
@@ -28926,7 +29382,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -29057,6 +29513,62 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "wrist",
+                "slot_cn": "手腕",
+                "rank": "alt2",
+                "item_id": 274599,
+                "name_cn": "誓缚护腕",
+                "value": 0.9
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226827,
+                "name_cn": "暗幕短裤",
+                "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 18323,
+                "name_cn": "萨特强弓",
+                "value": 1.0
               }
             ]
           },
@@ -30103,7 +30615,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -30234,6 +30746,46 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226827,
+                "name_cn": "暗幕短裤",
+                "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
               }
             ]
           },
@@ -31155,7 +31707,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -31286,6 +31838,46 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226827,
+                "name_cn": "暗幕短裤",
+                "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
               }
             ]
           },
@@ -32321,7 +32913,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -32452,6 +33044,54 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226827,
+                "name_cn": "暗幕短裤",
+                "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 18323,
+                "name_cn": "萨特强弓",
+                "value": 1.0
               }
             ]
           },
@@ -33373,7 +34013,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 3%，装备与附魔需补约 5%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -33504,6 +34144,54 @@
                 "item_id": 16721,
                 "name_cn": "迅影外套",
                 "value": 0.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226827,
+                "name_cn": "暗幕短裤",
+                "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt1",
+                "item_id": 12651,
+                "name_cn": "黑鸦",
+                "value": 0.9
+              },
+              {
+                "slot": "ranged",
+                "slot_cn": "远程 / 圣物",
+                "rank": "alt2",
+                "item_id": 18323,
+                "name_cn": "萨特强弓",
+                "value": 1.0
               }
             ]
           },
@@ -34550,7 +35238,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 1%，装备与附魔需补约 7%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -34681,6 +35369,30 @@
                 "item_id": 226827,
                 "name_cn": "暗幕短裤",
                 "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
               }
             ]
           },
@@ -35602,7 +36314,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 1%，装备与附魔需补约 7%）。",
             "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "shoulder",
@@ -35733,6 +36445,30 @@
                 "item_id": 226827,
                 "name_cn": "暗幕短裤",
                 "value": 0.5
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 16711,
+                "name_cn": "迅影长靴",
+                "value": 0.3
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18500,
+                "name_cn": "暗淡的精灵戒指",
+                "value": 1.0
               }
             ]
           },
@@ -36719,7 +37455,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -37512,7 +38248,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -38440,7 +39176,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -39294,7 +40030,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -40257,11 +40993,85 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 5.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "shoulder",
+                "slot_cn": "肩部",
+                "item_id": 226955,
+                "name_cn": "坚贞肩饰",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt2",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -41121,11 +41931,85 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 5.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "shoulder",
+                "slot_cn": "肩部",
+                "item_id": 226955,
+                "name_cn": "坚贞肩饰",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt2",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -42096,11 +42980,125 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "shoulder",
+                "slot_cn": "肩部",
+                "item_id": 227003,
+                "name_cn": "五雷肩甲",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 227006,
+                "name_cn": "五雷护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 227005,
+                "name_cn": "五雷褶裙",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt1",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "rank": "alt1",
+                "item_id": 20133,
+                "name_cn": "天怒护手",
+                "value": 1.0
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22240,
+                "name_cn": "凋零绝望胫甲",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 280082,
+                "name_cn": "悲伤法杖",
+                "value": 1.5
+              }
+            ]
           },
           "real_priority": [
             {
@@ -42894,11 +43892,125 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 7.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "shoulder",
+                "slot_cn": "肩部",
+                "item_id": 227003,
+                "name_cn": "五雷肩甲",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 227006,
+                "name_cn": "五雷护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 227005,
+                "name_cn": "五雷褶裙",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt1",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "rank": "alt1",
+                "item_id": 20133,
+                "name_cn": "天怒护手",
+                "value": 1.0
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22240,
+                "name_cn": "凋零绝望胫甲",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 280082,
+                "name_cn": "悲伤法杖",
+                "value": 1.5
+              }
+            ]
           },
           "real_priority": [
             {
@@ -43860,7 +44972,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 1%，装备与附魔需补约 7%）。",
             "total_gear_hit": 6.0,
             "total_gear_expertise": 1.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "neck",
@@ -43974,6 +45086,54 @@
                 "rank": "alt2",
                 "item_id": 22673,
                 "name_cn": "护卫的链甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 13967,
+                "name_cn": "唤风者胫甲",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18314,
+                "name_cn": "恶魔狡诈之戒",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18314,
+                "name_cn": "恶魔狡诈之戒",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
                 "value": 1.0
               }
             ]
@@ -44960,7 +46120,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 1%，装备与附魔需补约 7%）。",
             "total_gear_hit": 6.0,
             "total_gear_expertise": 1.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "neck",
@@ -45074,6 +46234,54 @@
                 "rank": "alt2",
                 "item_id": 22748,
                 "name_cn": "哨兵的链甲护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 13967,
+                "name_cn": "唤风者胫甲",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 18314,
+                "name_cn": "恶魔狡诈之戒",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 18314,
+                "name_cn": "恶魔狡诈之戒",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 17713,
+                "name_cn": "黑石戒指",
                 "value": 1.0
               }
             ]
@@ -46184,7 +47392,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -47107,7 +48315,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -48172,11 +49380,125 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 5.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt1",
+                "item_id": 12103,
+                "name_cn": "秘术之星",
+                "value": 1.3
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 16687,
+                "name_cn": "博学者护腿",
+                "value": 0.9
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt1",
+                "item_id": 13213,
+                "name_cn": "烟网蜘蛛的眼球",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -48986,11 +50308,125 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 5.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt1",
+                "item_id": 12103,
+                "name_cn": "秘术之星",
+                "value": 1.3
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 16687,
+                "name_cn": "博学者护腿",
+                "value": 0.9
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt1",
+                "item_id": 13213,
+                "name_cn": "烟网蜘蛛的眼球",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -49933,11 +51369,109 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 5.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt2",
+                "item_id": 12103,
+                "name_cn": "秘术之星",
+                "value": 1.3
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 16687,
+                "name_cn": "博学者护腿",
+                "value": 0.9
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -50755,11 +52289,109 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 5.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt2",
+                "item_id": 12103,
+                "name_cn": "秘术之星",
+                "value": 1.3
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 16687,
+                "name_cn": "博学者护腿",
+                "value": 0.9
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt1",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -51699,11 +53331,101 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 8.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt2",
+                "item_id": 13213,
+                "name_cn": "烟网蜘蛛的眼球",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -52558,11 +54280,101 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 8.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt2",
+                "item_id": 13213,
+                "name_cn": "烟网蜘蛛的眼球",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -53550,11 +55362,93 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6% + 法术穿透效果 6%，装备与附魔需补约 5%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "rank": "alt2",
+                "item_id": 272415,
+                "name_cn": "坚毅披风",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt2",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -54417,11 +56311,93 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6% + 法术穿透效果 6%，装备与附魔需补约 5%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "rank": "alt2",
+                "item_id": 272415,
+                "name_cn": "坚毅披风",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt2",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -55417,11 +57393,109 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 7.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 16687,
+                "name_cn": "博学者护腿",
+                "value": 0.9
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt1",
+                "item_id": 13213,
+                "name_cn": "烟网蜘蛛的眼球",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -56276,11 +58350,109 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 6%，装备与附魔需补约 11%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 7.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226930,
+                "name_cn": "巫师护手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "item_id": 226933,
+                "name_cn": "巫师护腿",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt2",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 16687,
+                "name_cn": "博学者护腿",
+                "value": 0.9
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt1",
+                "item_id": 13213,
+                "name_cn": "烟网蜘蛛的眼球",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -57279,11 +59451,93 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt2",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "rank": "alt1",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -58165,11 +60419,93 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt2",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "rank": "alt1",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -59173,11 +61509,117 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 1%，装备与附魔需补约 16%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 8.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 280082,
+                "name_cn": "悲伤法杖",
+                "value": 1.5
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -60032,11 +62474,117 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 1%，装备与附魔需补约 16%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 8.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt2",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 280082,
+                "name_cn": "悲伤法杖",
+                "value": 1.5
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -61024,11 +63572,101 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 1%，装备与附魔需补约 16%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 8.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 280082,
+                "name_cn": "悲伤法杖",
+                "value": 1.5
+              }
+            ]
           },
           "real_priority": [
             {
@@ -61883,11 +64521,101 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 1%，装备与附魔需补约 16%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 8.8,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt2",
+                "item_id": 280082,
+                "name_cn": "悲伤法杖",
+                "value": 1.5
+              }
+            ]
           },
           "real_priority": [
             {
@@ -62886,11 +65614,109 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt2",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt1",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -63756,11 +66582,109 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 5%，装备与附魔需补约 12%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "hands",
+                "slot_cn": "手部",
+                "item_id": 226911,
+                "name_cn": "死雾裹手",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 226909,
+                "name_cn": "死雾面具",
+                "value": 1.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt2",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt1",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "rank": "alt1",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0
+              },
+              {
+                "slot": "legs",
+                "slot_cn": "腿部",
+                "rank": "alt1",
+                "item_id": 226910,
+                "name_cn": "死雾护腿",
+                "value": 1.0
+              },
+              {
+                "slot": "feet",
+                "slot_cn": "脚部",
+                "rank": "alt2",
+                "item_id": 22231,
+                "name_cn": "凯瑟尔的精准之靴",
+                "value": 1.0
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -64737,11 +67661,101 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 4%，装备与附魔需补约 13%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "shoulder",
+                "slot_cn": "肩部",
+                "item_id": 226778,
+                "name_cn": "狂野之心肩甲",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt2",
+                "item_id": 13404,
+                "name_cn": "不可宽恕者的面具",
+                "value": 2.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt1",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt1",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -65583,11 +68597,101 @@
             "hit_label": "法术命中",
             "cap_target": 17.0,
             "hit_cap_text_en": "17% 法术命中上限（天赋提供 4%，装备与附魔需补约 13%）。",
-            "total_gear_hit": 0.0,
+            "total_gear_hit": 4.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
-            "breakdown": [],
-            "alt_hit_helpers": []
+            "total_gear_defense": 0,
+            "breakdown": [
+              {
+                "slot": "shoulder",
+                "slot_cn": "肩部",
+                "item_id": 226778,
+                "name_cn": "狂野之心肩甲",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "back",
+                "slot_cn": "背部",
+                "item_id": 272411,
+                "name_cn": "奥术交织披风",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "waist",
+                "slot_cn": "腰部",
+                "item_id": 11662,
+                "name_cn": "奥科索尔腰带",
+                "value": 1.0,
+                "stat": "法术命中"
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "item_id": 22339,
+                "name_cn": "巫师符文指环",
+                "value": 1.0,
+                "stat": "法术命中"
+              }
+            ],
+            "alt_hit_helpers": [
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt1",
+                "item_id": 22267,
+                "name_cn": "织法者头巾",
+                "value": 1.0
+              },
+              {
+                "slot": "head",
+                "slot_cn": "头部",
+                "rank": "alt2",
+                "item_id": 13404,
+                "name_cn": "不可宽恕者的面具",
+                "value": 2.0
+              },
+              {
+                "slot": "neck",
+                "slot_cn": "颈部",
+                "rank": "alt1",
+                "item_id": 22403,
+                "name_cn": "珠光贝壳项链",
+                "value": 1.0
+              },
+              {
+                "slot": "chest",
+                "slot_cn": "胸部",
+                "rank": "alt1",
+                "item_id": 280057,
+                "name_cn": "黑暗召唤长袍",
+                "value": 1.8
+              },
+              {
+                "slot": "finger1",
+                "slot_cn": "戒指 1",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "finger2",
+                "slot_cn": "戒指 2",
+                "rank": "alt1",
+                "item_id": 272406,
+                "name_cn": "导魔师的戒指",
+                "value": 1.0
+              },
+              {
+                "slot": "mainhand",
+                "slot_cn": "主手武器",
+                "rank": "alt1",
+                "item_id": 22335,
+                "name_cn": "瓦塔拉克公爵的命令法杖",
+                "value": 1.0
+              }
+            ]
           },
           "real_priority": [
             {
@@ -66575,7 +69679,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 2%，装备与附魔需补约 6%）。",
             "total_gear_hit": 5.6,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "chest",
@@ -66682,6 +69786,22 @@
                 "item_id": 16711,
                 "name_cn": "迅影长靴",
                 "value": 0.3
+              },
+              {
+                "slot": "trinket1",
+                "slot_cn": "饰品 1",
+                "rank": "alt1",
+                "item_id": 19120,
+                "name_cn": "卫兵队长符文",
+                "value": 0.7
+              },
+              {
+                "slot": "trinket2",
+                "slot_cn": "饰品 2",
+                "rank": "alt1",
+                "item_id": 19120,
+                "name_cn": "卫兵队长符文",
+                "value": 0.7
               }
             ]
           },
@@ -67582,7 +70702,7 @@
             "hit_cap_text_en": "8% 命中上限（天赋提供 2%，装备与附魔需补约 6%）。",
             "total_gear_hit": 5.6,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [
               {
                 "slot": "chest",
@@ -67685,6 +70805,14 @@
               {
                 "slot": "trinket1",
                 "slot_cn": "饰品 1",
+                "rank": "alt1",
+                "item_id": 270275,
+                "name_cn": "净化过的邪枝徽章",
+                "value": 0.7
+              },
+              {
+                "slot": "trinket2",
+                "slot_cn": "饰品 2",
                 "rank": "alt1",
                 "item_id": 270275,
                 "name_cn": "净化过的邪枝徽章",
@@ -68733,7 +71861,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 2.3,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 63,
             "breakdown": [
               {
                 "slot": "neck",
@@ -69653,7 +72781,7 @@
             "hit_cap_text_en": "8% 命中上限。",
             "total_gear_hit": 2.3,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 63,
             "breakdown": [
               {
                 "slot": "neck",
@@ -70689,7 +73817,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },
@@ -71583,7 +74711,7 @@
             "hit_cap_text_en": "",
             "total_gear_hit": 0.0,
             "total_gear_expertise": 0.0,
-            "total_gear_defense": 0.0,
+            "total_gear_defense": 0,
             "breakdown": [],
             "alt_hit_helpers": []
           },

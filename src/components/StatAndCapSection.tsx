@@ -7,6 +7,12 @@ interface StatAndCapSectionProps {
   itemsDb: Record<string, ItemRecord>;
 }
 
+const RANGED_HUNTER_SPECS = new Set([
+  'hunter-beast-mastery',
+  'hunter-marksmanship',
+  'hunter-survival',
+]);
+
 export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
   spec,
   facData,
@@ -14,6 +20,22 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
 }) => {
   // Interactive slot swap overrides for cap simulator: slot -> itemId
   const [swaps, setSwaps] = useState<Record<string, number>>({});
+  const isRangedHunter = RANGED_HUNTER_SPECS.has(spec.id);
+
+  const penHitInfo = useMemo(() => {
+    const weights = spec.stat_priority.weights;
+    const pen = weights.find(
+      (w) => w.stat_key === 'spell_penetration' || w.stat_cn === '法术穿透'
+    );
+    const hit = weights.find((w) => w.stat_key === 'hit' || w.stat_cn === '命中');
+    if (!pen || !hit || pen.value <= 0 || hit.value <= 0) return null;
+    if (facData.cap_audit.hit_kind !== 'spell_hit') return null;
+    return {
+      penVal: pen.value,
+      hitVal: hit.value,
+      ratio: (hit.value / pen.value).toFixed(1),
+    };
+  }, [spec.stat_priority.weights, facData.cap_audit.hit_kind]);
 
   const simResult = useMemo(() => {
     const cap = facData.cap_audit;
@@ -29,7 +51,11 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
       const item = itemsDb[String(chosenId)];
       if (!item) continue;
       const ps = item.parsed_stats;
-      const hv = isSpell ? ps.spell_hit : ps.melee_hit;
+      const hv = isSpell
+        ? ps.spell_hit
+        : isRangedHunter
+          ? (ps.ranged_hit ?? ps.melee_hit)
+          : ps.melee_hit;
       hit += hv;
       exp += ps.expertise;
       def += ps.defense;
@@ -52,7 +78,7 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
       def: Math.round(def),
       details,
     };
-  }, [facData, itemsDb, swaps]);
+  }, [facData, itemsDb, swaps, isRangedHunter]);
 
   const pctWeights = spec.stat_priority.weights.filter((w) => w.unit === 'per_1_percent');
   const ptWeights = spec.stat_priority.weights.filter((w) => w.unit !== 'per_1_percent');
@@ -74,8 +100,20 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
         </div>
 
         <div className="spec-priority-strip" style={{ marginBottom: 14 }}>
-          <b>优先级：</b>
-          {spec.stat_priority.priority_text || '参考下方各项权重'}
+          <div>
+            <b>优先级：</b>
+            {spec.stat_priority.priority_text || '参考下方各项权重'}
+          </div>
+          {penHitInfo && (
+            <div style={{ marginTop: 6, fontSize: 12, color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
+              <b>实战配装提示（法穿 vs 命中）：</b>
+              上方排序按「同词条预算性价比」得出，不是 1 点法穿等于 1% 命中。未满 17% 上限前，
+              <b style={{ color: 'var(--accent-brass-bright)' }}>
+                {' '}1% 命中（{penHitInfo.hitVal} EP）≈ {penHitInfo.ratio} 点法术穿透（{penHitInfo.penVal} EP/点）
+              </b>
+              ——选装时直接对比数值即可（例如 +1% 命中通常优于 +3~5 法穿，但 +8~10 法穿可能反超 +1% 命中）。
+            </div>
+          )}
         </div>
 
         {spec.stat_priority.talent_build && (
@@ -229,7 +267,13 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
                 const it = itemsDb[String(c.item_id)];
                 if (!it) return false;
                 const ps = it.parsed_stats;
-                return ps.melee_hit > 0 || ps.spell_hit > 0 || ps.expertise > 0 || ps.defense > 0;
+                return (
+                  ps.melee_hit > 0 ||
+                  (ps.ranged_hit || 0) > 0 ||
+                  ps.spell_hit > 0 ||
+                  ps.expertise > 0 ||
+                  ps.defense > 0
+                );
               })
             )
             .map((sr) => {
@@ -255,7 +299,12 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
                       const it = itemsDb[String(ch.item_id)];
                       if (!it) return null;
                       const ps = it.parsed_stats;
-                      const hv = facData.cap_audit.hit_kind === 'spell_hit' ? ps.spell_hit : ps.melee_hit;
+                      const hv =
+                        facData.cap_audit.hit_kind === 'spell_hit'
+                          ? ps.spell_hit
+                          : isRangedHunter
+                            ? (ps.ranged_hit ?? ps.melee_hit)
+                            : ps.melee_hit;
                       const tags = [];
                       if (hv > 0) tags.push(`命中 ${hv}%`);
                       if (ps.expertise > 0) tags.push(`精准 ${ps.expertise}%`);
