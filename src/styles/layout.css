@@ -342,6 +342,11 @@
   padding: 18px 0 8px;
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.desktop-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
@@ -523,8 +528,11 @@
     padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   }
   .mobile-bottom-nav {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
     position: fixed;
     left: 0;
     right: 0;
@@ -534,9 +542,14 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border-strong);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-bottom-nav::-webkit-scrollbar {
+    display: none;
   }
   .mob-tab {
+    flex: 1 0 58px;
+    min-width: 58px;
     border: 0;
     background: transparent;
     color: var(--ink-muted);
@@ -546,8 +559,9 @@
     gap: 3px;
     font-size: 11px;
     font-weight: 500;
-    padding: 4px 2px;
+    padding: 5px 4px;
     border-radius: 6px;
+    white-space: nowrap;
   }
   .mob-tab .mob-icon {
     font-size: 16px;

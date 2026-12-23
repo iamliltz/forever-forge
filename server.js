@@ -1,10 +1,96 @@
 import compression from 'compression';
 import express from 'express';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const NEWS_RAW_URL =
+  process.env.NEWS_RAW_URL ||
+  'https://raw.githubusercontent.com/iamliltz/forever-forge/main/content/news.json';
+const NEWS_CACHE_TTL_MS = 5 * 60 * 1000;
+const NEWS_FALLBACK_RETRY_MS = 30 * 1000;
+const BUNDLED_NEWS_PATH = path.join(__dirname, 'content', 'news.json');
+const NEWS_CATEGORIES = new Set(['hotfix', 'news', 'event']);
+const NEWS_CLASSES = new Set([
+  'all',
+  'warrior',
+  'paladin',
+  'hunter',
+  'rogue',
+  'priest',
+  'shaman',
+  'mage',
+  'warlock',
+  'druid',
+]);
+const NEWS_ID_RE = /^[a-z0-9-]+$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+let newsCache = {
+  payload: null,
+  source: 'bundled_fallback',
+  fetchedAtUtc8: '',
+  expiresAtMs: 0,
+};
+
+function formatUtc8Iso(date = new Date()) {
+  const utc8 = new Date(date.getTime() + 8 * 3600 * 1000);
+  const y = utc8.getUTCFullYear();
+  const m = String(utc8.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(utc8.getUTCDate()).padStart(2, '0');
+  const hh = String(utc8.getUTCHours()).padStart(2, '0');
+  const mm = String(utc8.getUTCMinutes()).padStart(2, '0');
+  const ss = String(utc8.getUTCSeconds()).padStart(2, '0');
+  return `${y}-${m}-${d}T${hh}:${mm}:${ss}+08:00`;
+}
+
+function isValidNewsPayload(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  if (
+    typeof data.schema_version !== 'string' ||
+    typeof data.updated_at_utc8 !== 'string' ||
+    typeof data.maintainer !== 'string' ||
+    !Array.isArray(data.items)
+  ) {
+    return false;
+  }
+  for (const item of data.items) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+    if (typeof item.id !== 'string' || !NEWS_ID_RE.test(item.id)) return false;
+    if (!NEWS_CATEGORIES.has(item.category)) return false;
+    if (typeof item.published_at_utc8 !== 'string') return false;
+    if (typeof item.title !== 'string' || item.title.length === 0) return false;
+    if (typeof item.summary !== 'string' || item.summary.length === 0) return false;
+    if (typeof item.gear_impact !== 'string') return false;
+    if (
+      !Array.isArray(item.affected_item_ids) ||
+      !item.affected_item_ids.every((n) => Number.isInteger(n) && n >= 1)
+    ) {
+      return false;
+    }
+    if (
+      !Array.isArray(item.affected_classes) ||
+      !item.affected_classes.every((c) => typeof c === 'string' && NEWS_CLASSES.has(c))
+    ) {
+      return false;
+    }
+    if (typeof item.source_url !== 'string' || !/^https?:\/\//.test(item.source_url)) {
+      return false;
+    }
+    if (typeof item.source_date !== 'string' || !DATE_RE.test(item.source_date)) return false;
+    if (
+      typeof item.retrieved_at_utc8 !== 'string' ||
+      !DATE_RE.test(item.retrieved_at_utc8)
+    ) {
+      return false;
+    }
+    if (typeof item.pinned !== 'boolean') return false;
+  }
+  return true;
+}
 
 const app = express();
 app.disable('x-powered-by');
@@ -12,6 +98,71 @@ app.use(compression());
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'wow-forever-bis' });
+});
+
+app.get('/api/content/news', async (_req, res) => {
+  res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=240');
+
+  const now = Date.now();
+  if (newsCache.payload && now < newsCache.expiresAtMs) {
+    res.json({
+      ...newsCache.payload,
+      _source: newsCache.source,
+      _fetched_at_utc8: newsCache.fetchedAtUtc8,
+    });
+    return;
+  }
+
+  const fetchedAtUtc8 = formatUtc8Iso();
+  try {
+    const response = await fetch(NEWS_RAW_URL, {
+      signal: AbortSignal.timeout(5000),
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) {
+      throw new Error(`Upstream HTTP ${response.status}`);
+    }
+    const json = await response.json();
+    if (!isValidNewsPayload(json)) {
+      throw new Error('Upstream news payload failed schema validation');
+    }
+    newsCache = {
+      payload: json,
+      source: 'github_raw',
+      fetchedAtUtc8,
+      expiresAtMs: now + NEWS_CACHE_TTL_MS,
+    };
+    res.json({
+      ...json,
+      _source: 'github_raw',
+      _fetched_at_utc8: fetchedAtUtc8,
+    });
+    return;
+  } catch (err) {
+    console.warn(`[news] upstream fetch failed, using bundled fallback: ${err?.message || err}`);
+  }
+
+  try {
+    const raw = await fs.readFile(BUNDLED_NEWS_PATH, 'utf-8');
+    const fallbackJson = JSON.parse(raw);
+    if (!isValidNewsPayload(fallbackJson)) {
+      throw new Error('Bundled news payload failed schema validation');
+    }
+    newsCache = {
+      payload: fallbackJson,
+      source: 'bundled_fallback',
+      fetchedAtUtc8,
+      expiresAtMs: now + NEWS_FALLBACK_RETRY_MS,
+    };
+    res.json({
+      ...fallbackJson,
+      _source: 'bundled_fallback',
+      _fetched_at_utc8: fetchedAtUtc8,
+    });
+  } catch (err) {
+    console.error(`[news] bundled fallback failed: ${err?.message || err}`);
+    res.status(503).json({ error: 'News content temporarily unavailable' });
+  }
 });
 
 const distDir = path.join(__dirname, 'dist');

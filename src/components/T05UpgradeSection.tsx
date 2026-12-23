@@ -73,7 +73,7 @@ export const T05UpgradeSection: React.FC<T05UpgradeSectionProps> = ({
               className={`filter-chip ${activeVariant?.version_en === v.version_en ? 'active' : ''}`}
               onClick={() => setSelectedVer(v.version_en)}
             >
-              {v.version_cn}版（{v.version_en}）
+              {v.version_cn}专精版
             </button>
           ))}
         </div>

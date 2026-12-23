@@ -69,6 +69,9 @@ export const ItemTooltipCard: React.FC<ItemTooltipCardProps> = ({
       {item.req_level > 0 && (
         <div className="tt-white">需要等级 {item.req_level}</div>
       )}
+      {item.req_level === 0 && item.req_level_category === 'profession_boe' && (
+        <div className="tt-white">需要工程学（270）</div>
+      )}
 
       {item.green_effects.map((eff, idx) => (
         <div key={idx} className="tt-green">

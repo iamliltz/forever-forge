@@ -2,7 +2,7 @@ export type Faction = 'horde' | 'alliance';
 export type Ruleset = 'pvp' | 'pve';
 export type Region = 'cn' | 'us' | 'eu';
 export type MarketKey = 'cn_pvp_horde' | 'cn_pvp_alliance' | 'cn_pve_horde' | 'cn_pve_alliance';
-export type AppTab = 'gear' | 'stats' | 't05' | 'planner' | 'boe';
+export type AppTab = 'gear' | 'routes' | 't05' | 'stats' | 'planner' | 'boe' | 'news';
 
 export interface T0Origin {
   t0_id: number;
@@ -74,6 +74,9 @@ export interface ItemRecord {
   is_t05?: boolean;
   t05_class?: string;
   t0_origin?: T0Origin;
+  req_level_category?: string;
+  req_level_status?: string;
+  req_level_note?: string;
 }
 
 export interface GearChoice {
@@ -278,4 +281,130 @@ export interface UserPriceReportDoc {
   scannedAtText: string;
   isPublic: boolean;
   updatedAtMs: number;
+}
+
+export type NewsCategory = 'hotfix' | 'news' | 'event';
+
+export interface NewsItem {
+  id: string;
+  category: NewsCategory;
+  published_at_utc8: string;
+  title: string;
+  summary: string;
+  gear_impact: string;
+  affected_item_ids: number[];
+  affected_classes: string[];
+  source_url: string;
+  source_date: string;
+  retrieved_at_utc8: string;
+  pinned: boolean;
+}
+
+export interface NewsPayload {
+  schema_version: string;
+  updated_at_utc8: string;
+  maintainer: string;
+  items: NewsItem[];
+  _source?: 'github_raw' | 'bundled_fallback';
+  _fetched_at_utc8?: string;
+}
+
+export interface DungeonSourceRef {
+  name: string;
+  url: string;
+  date: string;
+  retrieved_at_utc8?: string;
+}
+
+export interface DungeonMeta {
+  id: string;
+  order: number;
+  name_cn: string;
+  name_en: string;
+  is_forever_new: boolean;
+  is_early_exception: boolean;
+  recommended_level_min: number;
+  recommended_level_max: number;
+  min_entry_level: number | null;
+  min_entry_level_status: 'verified_forever' | 'classic_fallback' | 'unverified' | string;
+  zone_cn: string;
+  location_cn: string;
+  party_size: number;
+  prerequisites: string[];
+  sources: DungeonSourceRef[];
+}
+
+export interface DungeonsMetaFile {
+  schema_version: string;
+  generated_at_utc8: string;
+  fallback_policy: string;
+  dungeons: DungeonMeta[];
+}
+
+export type RouteKind = 'preraid' | 'transition' | 't0';
+
+export interface DungeonRouteItem {
+  item_id: number;
+  name_cn: string;
+  name_en: string;
+  slot: string;
+  slot_cn: string;
+  route_kind: RouteKind;
+  route_kind_cn: string;
+  bis_rank: string;
+  obtained_sync_item_id: number;
+  is_dungeon_quest: boolean;
+  source_text_cn: string;
+  req_level: number | null;
+  req_level_note?: string;
+  t05_target_id: number | null;
+  t05_target_name_cn?: string;
+  note: string;
+  sources: DungeonSourceRef[];
+}
+
+export interface DungeonRouteStop {
+  dungeon_id: string;
+  dungeon_cn: string;
+  dungeon_en: string;
+  order: number;
+  recommended_level: string;
+  is_forever_new: boolean;
+  is_early_exception: boolean;
+  items: DungeonRouteItem[];
+}
+
+export interface BoeT0Shortcut {
+  t0_id: number;
+  t0_name_cn: string;
+  t0_name_en: string;
+  slot: string;
+  slot_cn: string;
+  t05_target_id: number;
+  t05_target_name_cn: string;
+  bind_cn: string;
+  drop_text_cn: string;
+  note: string;
+  price_text_cn: string;
+}
+
+export interface SpecFactionRoute {
+  spec_id: string;
+  class_id: string;
+  class_cn: string;
+  spec_cn: string;
+  role: string;
+  faction: Faction;
+  stops: DungeonRouteStop[];
+  boe_t0_shortcuts: BoeT0Shortcut[];
+  excluded_non_dungeon_items: string[];
+  unverified: string[];
+}
+
+export interface Pre60DungeonRoutesFile {
+  schema_version: string;
+  generated_at_utc8: string;
+  coverage: Record<string, unknown>;
+  route_kind_legend: Record<string, string>;
+  routes: Record<string, Record<Faction, SpecFactionRoute>>;
 }

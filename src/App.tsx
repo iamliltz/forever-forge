@@ -34,6 +34,7 @@ import {
   Faction,
   ItemRecord,
   MarketKey,
+  NewsPayload,
   Ruleset,
   UserPriceReportDoc,
 } from './types';
@@ -45,6 +46,8 @@ import { StatAndCapSection } from './components/StatAndCapSection';
 import { T05UpgradeSection } from './components/T05UpgradeSection';
 import { PurchasePlannerSection } from './components/PurchasePlannerSection';
 import { BoeMarketSection } from './components/BoeMarketSection';
+import { Pre60RoutesSection } from './components/Pre60RoutesSection';
+import { NewsSection } from './components/NewsSection';
 import { SourcesFooterSection } from './components/SourcesFooterSection';
 
 const catalog = rawCatalog as unknown as BisCatalog;
@@ -82,7 +85,7 @@ function readInitialUrlState() {
   const validRs: Ruleset = rsParam === 'pve' ? 'pve' : 'pvp';
   const tabParam = params.get('tab');
   const validTab: AppTab = (
-    ['gear', 'stats', 't05', 'planner', 'boe'].includes(tabParam || '')
+    ['gear', 'routes', 't05', 'stats', 'planner', 'boe', 'news'].includes(tabParam || '')
       ? tabParam
       : 'gear'
   ) as AppTab;
@@ -117,6 +120,12 @@ export const App: React.FC = () => {
   const [syncError, setSyncError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  // Dynamic news/hotfix feed state
+  const [newsData, setNewsData] = useState<NewsPayload | null>(null);
+  const [newsLoading, setNewsLoading] = useState(false);
+  const [newsError, setNewsError] = useState<string | null>(null);
+  const [tickerDismissed, setTickerDismissed] = useState(false);
+
   // Progress metadata keyed by `${classId}_${faction}`
   const [progressMap, setProgressMap] = useState<Record<string, ProgressMetaState>>({});
   // Active bucket obtained keys (from gear_progress/{uid}_{classId}_{faction}/obtained)
@@ -128,6 +137,28 @@ export const App: React.FC = () => {
   const importRef = useRef<HTMLInputElement>(null);
 
   const standaloneUrl = useMemo(() => normalizeLocalhostForAuth(), []);
+
+  const fetchNews = async () => {
+    setNewsLoading(true);
+    setNewsError(null);
+    try {
+      const res = await fetch('/api/content/news', {
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = (await res.json()) as NewsPayload;
+      if (!Array.isArray(json.items)) throw new Error('资讯数据格式异常');
+      setNewsData(json);
+    } catch (err) {
+      setNewsError(err instanceof Error ? err.message : '网络异常');
+    } finally {
+      setNewsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchNews();
+  }, []);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -698,7 +729,7 @@ export const App: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn btn-sm btn-primary"
                 >
-                  Open in Browser to Sign In
+                  在浏览器新窗口打开并登录
                 </a>
               )}
               <button
@@ -727,13 +758,65 @@ export const App: React.FC = () => {
           </div>
         )}
 
+        {!tickerDismissed &&
+          activeTab !== 'news' &&
+          newsData &&
+          (() => {
+            const topHotfix =
+              newsData.items
+                .filter(
+                  (i) =>
+                    i.pinned &&
+                    i.category === 'hotfix' &&
+                    (i.affected_classes.includes('all') ||
+                      i.affected_classes.includes(activeClass.id))
+                )
+                .sort((a, b) => b.published_at_utc8.localeCompare(a.published_at_utc8))[0] ||
+              newsData.items
+                .filter((i) => i.pinned)
+                .sort((a, b) => b.published_at_utc8.localeCompare(a.published_at_utc8))[0];
+            if (!topHotfix) return null;
+            return (
+              <div className="news-ticker no-print" role="region" aria-label="置顶热修提示">
+                <div className="news-ticker-main">
+                  <span className="tag tag-pinned">置顶</span>
+                  <span className={`tag tag-news-${topHotfix.category}`}>
+                    {topHotfix.category === 'hotfix'
+                      ? '热修'
+                      : topHotfix.category === 'event'
+                        ? '活动'
+                        : '资讯'}
+                  </span>
+                  <span className="news-ticker-title">{topHotfix.title}</span>
+                </div>
+                <div className="news-ticker-actions">
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => setActiveTab('news')}
+                  >
+                    查看热修详情 →
+                  </button>
+                  <button
+                    type="button"
+                    className="news-ticker-close"
+                    aria-label="收起置顶提示"
+                    onClick={() => setTickerDismissed(true)}
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+
         {/* Hero Summary Panel */}
         <section className="hero-summary">
           <div className="panel spec-hero-meta">
             <div className="spec-hero-heading">
               <h2 style={{ color: activeClass.color }}>{activeSpec.spec_cn}</h2>
               <span className={`tag ${faction === 'horde' ? 'tag-boe' : 'tag-pix'}`}>
-                {faction === 'horde' ? '部落 Horde' : '联盟 Alliance'}
+                {faction === 'horde' ? '部落' : '联盟'}
               </span>
               <span className="tag tag-vendor">{ruleset.toUpperCase()}</span>
               <span className="tag tag-t05">T0.5 · {activeSpec.t05_spec_version_cn}版</span>
@@ -864,6 +947,21 @@ export const App: React.FC = () => {
           </>
         )}
 
+        {activeTab === 'routes' && (
+          <Pre60RoutesSection
+            activeClass={activeClass}
+            activeSpec={activeSpec}
+            faction={faction}
+            ruleset={ruleset}
+            itemsDb={itemsDb}
+            baselinePrices={catalog.baseline_boe_prices}
+            userReports={allUserReports}
+            obtainedSet={obtainedSet}
+            onToggleObtained={handleToggleObtained}
+            onJumpToBoeTab={() => setActiveTab('boe')}
+          />
+        )}
+
         {activeTab === 'stats' && (
           <StatAndCapSection
             spec={activeSpec}
@@ -905,6 +1003,19 @@ export const App: React.FC = () => {
             faction={faction}
             ruleset={ruleset}
             onSubmitPriceReport={handleSubmitPriceReport}
+          />
+        )}
+
+        {activeTab === 'news' && (
+          <NewsSection
+            newsData={newsData}
+            loading={newsLoading}
+            error={newsError}
+            activeClass={activeClass}
+            catalog={catalog}
+            itemsDb={itemsDb}
+            onRefresh={fetchNews}
+            onSelectClass={handleSelectClass}
           />
         )}
       </main>

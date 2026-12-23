@@ -91,17 +91,22 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
             </h3>
             <div className="weight-bars">
               {ptWeights.map((w, i) => (
-                <div key={`${w.stat}-${i}`} className="weight-row">
-                  <span style={{ color: 'var(--ink-primary)' }}>{w.stat_cn}</span>
-                  <div className="weight-track">
-                    <div
-                      className="weight-fill"
-                      style={{ width: `${Math.max(4, (Math.abs(w.value) / maxPt) * 100)}%` }}
-                    />
+                <div key={`${w.stat}-${i}`} className="weight-row-wrap">
+                  <div className="weight-row">
+                    <span style={{ color: 'var(--ink-primary)' }}>{w.stat_cn}</span>
+                    <div className="weight-track">
+                      <div
+                        className="weight-fill"
+                        style={{ width: `${Math.max(4, (Math.abs(w.value) / maxPt) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="mono" style={{ textAlign: 'right', color: '#8ac6ff' }}>
+                      {w.value.toFixed(2)}
+                    </span>
                   </div>
-                  <span className="mono" style={{ textAlign: 'right', color: '#8ac6ff' }}>
-                    {w.value.toFixed(2)}
-                  </span>
+                  {w.cap_note && (
+                    <div className="weight-cap-note">{w.cap_note}</div>
+                  )}
                 </div>
               ))}
             </div>
@@ -115,17 +120,22 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
             </h3>
             <div className="weight-bars">
               {pctWeights.map((w, i) => (
-                <div key={`${w.stat}-${i}`} className="weight-row">
-                  <span style={{ color: 'var(--ink-primary)' }}>{w.stat_cn}</span>
-                  <div className="weight-track">
-                    <div
-                      className="weight-fill is-pct"
-                      style={{ width: `${Math.max(4, (Math.abs(w.value) / maxPct) * 100)}%` }}
-                    />
+                <div key={`${w.stat}-${i}`} className="weight-row-wrap">
+                  <div className="weight-row">
+                    <span style={{ color: 'var(--ink-primary)' }}>{w.stat_cn}</span>
+                    <div className="weight-track">
+                      <div
+                        className="weight-fill is-pct"
+                        style={{ width: `${Math.max(4, (Math.abs(w.value) / maxPct) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="mono" style={{ textAlign: 'right', color: 'var(--accent-brass-bright)' }}>
+                      {w.value.toFixed(2)}
+                    </span>
                   </div>
-                  <span className="mono" style={{ textAlign: 'right', color: 'var(--accent-brass-bright)' }}>
-                    {w.value.toFixed(2)}
-                  </span>
+                  {w.cap_note && (
+                    <div className="weight-cap-note">{w.cap_note}</div>
+                  )}
                 </div>
               ))}
             </div>
@@ -139,7 +149,7 @@ export const StatAndCapSection: React.FC<StatAndCapSectionProps> = ({
             <div style={{ marginTop: 4 }}><b>Wowhead 交叉核对：</b>{spec.stat_priority.wowhead_note}</div>
           )}
           <div style={{ marginTop: 4 }}>
-            权重为 WoWSims Forever 模拟预估（Preview），采集日期 {spec.stat_priority.retrieved}。
+            权重为 WoWSims Forever 模拟预估，采集日期 {spec.stat_priority.retrieved}。
             坦克与治疗请结合生存/护甲/回蓝综合判断。
           </div>
         </div>

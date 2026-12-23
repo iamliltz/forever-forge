@@ -34,10 +34,12 @@ interface TopNavigatorProps {
 
 const TABS: { id: AppTab; label: string; mobLabel: string; icon: string }[] = [
   { id: 'gear', label: '配装主表', mobLabel: '配装', icon: '⚔️' },
-  { id: 'stats', label: '属性与命中核算', mobLabel: '命中', icon: '📊' },
+  { id: 'routes', label: '60 前副本路线', mobLabel: '路线', icon: '🗺️' },
   { id: 't05', label: 'T0 → T0.5 全景', mobLabel: 'T0.5', icon: '🛡️' },
+  { id: 'stats', label: '属性与命中核算', mobLabel: '命中', icon: '📊' },
   { id: 'planner', label: '牌子与奥山花费', mobLabel: '牌子', icon: '🪙' },
   { id: 'boe', label: '装绑与拍卖参考', mobLabel: '拍卖', icon: '⚖️' },
+  { id: 'news', label: '热修与资讯', mobLabel: '资讯', icon: '📰' },
 ];
 
 export const TopNavigator: React.FC<TopNavigatorProps> = ({

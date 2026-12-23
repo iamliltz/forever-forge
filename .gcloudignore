@@ -5,13 +5,15 @@
 specs/
 scripts/
 src/
-index.html
+/index.html
 tsconfig.json
 vite.config.ts
 firebase-blueprint.json
 firestore.rules
 README.md
-# Always keep dist/index.html and dist/assets/
+# Always keep dist/ and bundled content/news.json fallback
+!content/
+!content/news.json
 !dist/
 !dist/**
 # Standard build caches and non-runtime artifacts

@@ -109,7 +109,7 @@ export const PurchasePlannerSection: React.FC<PurchasePlannerSectionProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="panel">
         <div className="panel-title">
-          <span className="panel-title-bar">藏宝海湾牌子兑换顺序（Pix Xizzix · 28.4, 75.8）</span>
+          <span className="panel-title-bar">藏宝海湾牌子兑换顺序（皮克斯·希吉克斯 · 28.4, 75.8）</span>
           {dualSpec && (
             <div className="seg-group">
               <button
@@ -147,7 +147,7 @@ export const PurchasePlannerSection: React.FC<PurchasePlannerSectionProps> = ({
 
         <div className="banner banner-warn" style={{ marginTop: 0, marginBottom: 14 }}>
           <span>
-            55 级以上副本首领 100% 掉落 1 个（每日每首领一次，首次下本前先接任务 <b>Show Me the Money!</b>）。
+            55 级以上副本首领 100% 掉落 1 个（每日每首领一次，首次下本前先接任务 <b>「亮出你的钱！」</b>）。
             持有上限：正式服说明 250 / 测试期 165（以游戏内为准）。<b>四个牌子饰品唯一限带 1 个。</b>
           </span>
         </div>
