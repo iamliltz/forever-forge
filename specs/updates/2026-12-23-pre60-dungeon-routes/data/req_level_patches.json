@@ -1,0 +1,2317 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc8": "2026-12-23",
+  "summary": {
+    "total_zero_req_level_items": 226,
+    "patched_t05_to_60": 0,
+    "quest_rewards_no_equip_req": 81,
+    "profession_boe_no_equip_req": 1,
+    "dungeon_drops_with_zero_req_level": 0,
+    "t05_no_equip_req_on_tooltip": 144
+  },
+  "source_prefix_corrections": [
+    {
+      "item_id": 280045,
+      "name_cn": "皇家恐角龙披风",
+      "old_prefix": "5人地下城 / 黑石塔",
+      "corrected_dungeon_id": "shapers_terrace",
+      "corrected_dungeon_cn": "塑造者之台（无限服新本）",
+      "boss_cn": "恐角龙母"
+    },
+    {
+      "item_id": 11782,
+      "name_cn": "北地衬肩",
+      "old_prefix": "5人本 / 黑石塔掉落（典狱官斯迪尔基斯）",
+      "corrected_dungeon_id": "brd",
+      "corrected_dungeon_cn": "黑石深渊",
+      "boss_cn": "典狱官斯迪尔基斯"
+    },
+    {
+      "item_id": 18681,
+      "name_cn": "葬礼披肩",
+      "old_prefix": "5人本 / 黑石塔掉落（首领掉落）",
+      "corrected_dungeon_id": "scholomance",
+      "corrected_dungeon_cn": "通灵学院",
+      "boss_cn": "首领掉落"
+    }
+  ],
+  "patches": [
+    {
+      "item_id": 1490,
+      "name_cn": "守护之符",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Temple of Atal'Hakkar（沉没的神庙）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 9533,
+      "name_cn": "石工兄弟会之戒",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Divino-matic Rod（祖尔法拉克）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 9652,
+      "name_cn": "狮鹫骑士护腿",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Saving Sharpbeak（The Hinterlands）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 11866,
+      "name_cn": "娜玛拉的腰带",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Love Potion（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 11962,
+      "name_cn": "镣铐护腕",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Love Potion（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12059,
+      "name_cn": "征服者勋章",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Operation: Death to Angerforge（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12082,
+      "name_cn": "龙皮肩铠",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：A Taste of Flame（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12543,
+      "name_cn": "铁炉堡歌唱石",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Princess's Surprise（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12544,
+      "name_cn": "萨尔的决心",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：拯救公主？（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12545,
+      "name_cn": "奥格瑞玛之眼",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：拯救公主？（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12548,
+      "name_cn": "麦格尼的意志",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Princess's Surprise（黑石深渊）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12752,
+      "name_cn": "血色学者之帽",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Cap of the Scarlet Savant（冬泉谷）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12756,
+      "name_cn": "阿卡纳护腿",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Leggings of Arcana（冬泉谷）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12757,
+      "name_cn": "嗜血胸甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Breastplate of Bloodthirst（冬泉谷）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12895,
+      "name_cn": "多彩巨龙胸甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Breastplate of the Chromatic Flight（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12903,
+      "name_cn": "多彩挑战者护腿",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Legplates of the Chromatic Defier（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 12945,
+      "name_cn": "多彩挑战者腿甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Legplates of the Chromatic Defier（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 13249,
+      "name_cn": "银色十字军",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Argent Hold（东瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 13811,
+      "name_cn": "黎明项链",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：<NYI> <TXT> Necklace of the Dawn（东瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 13963,
+      "name_cn": "沃恩的邪恶之握",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：高图斯的命令（黑石塔）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 13965,
+      "name_cn": "黑手饰物",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：为了部落！（黑石塔）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 13968,
+      "name_cn": "比斯巨兽之眼",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：为了部落！（黑石塔）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 13982,
+      "name_cn": "凯尔达隆战剑",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Lich, Ras Frostwhisper（通灵学院）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15411,
+      "name_cn": "弗丁印记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：在梦中（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15413,
+      "name_cn": "精制合金胸甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：在梦中（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15421,
+      "name_cn": "流放者斗篷",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：在梦中（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15704,
+      "name_cn": "猎人徽记勋章",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Past Endeavors（冬泉谷）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15806,
+      "name_cn": "米拉之歌",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Kirtonos the Herald（通灵学院）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15855,
+      "name_cn": "防护之戒",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Hidden Treasures（东瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15873,
+      "name_cn": "约翰的无尽之杯",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Mother's Milk（黑石塔）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 15999,
+      "name_cn": "法术能量护目镜超级改良版",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "profession_boe",
+      "status": "verified_profession_gated",
+      "note": "工程学制造装绑头盔（需工程学 270，物品本身无角色等级需求；因属装绑不进主路线）。"
+    },
+    {
+      "item_id": 16058,
+      "name_cn": "弗丁徽记之戒",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：在梦中（西瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 16996,
+      "name_cn": "血木猎弓",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Scarlet Oracle, Demetria（东瘟疫之地）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 17044,
+      "name_cn": "殉难者的意志",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Aurius' Reckoning（斯坦索姆）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 17705,
+      "name_cn": "痛击之刃",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Corruption of Earth and Seed（玛拉顿）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 17774,
+      "name_cn": "天选者印记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Pariah's Instructions（玛拉顿）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18367,
+      "name_cn": "戈多克手甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Unfinished Gordok Business（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18368,
+      "name_cn": "戈多克手套",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Unfinished Gordok Business（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18420,
+      "name_cn": "碾骨者",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Treasure of the Shen'dralar（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18421,
+      "name_cn": "密林头盔",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Treasure of the Shen'dralar（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18466,
+      "name_cn": "埃雷萨拉斯皇家徽记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Codex of Defense（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18467,
+      "name_cn": "埃雷萨拉斯皇家徽记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Harnessing Shadows（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18468,
+      "name_cn": "埃雷萨拉斯皇家徽记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Arcanist's Cookbook（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18470,
+      "name_cn": "埃雷萨拉斯皇家徽记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Emerald Dream...（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18471,
+      "name_cn": "埃雷萨拉斯皇家徽记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Frost Shock and You（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 18473,
+      "name_cn": "埃雷萨拉斯皇家徽记",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Greatest Race of Hunters（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 19107,
+      "name_cn": "觅血者",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Legend of Korrak（奥特兰克山谷）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 19120,
+      "name_cn": "卫兵队长符文",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Job Opening: Guard Captain of Revantusk Village（The Hinterlands）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 19984,
+      "name_cn": "乌黑面具",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Azure Key",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 20037,
+      "name_cn": "奥术水晶坠饰",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Destroy Morphaz",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 20133,
+      "name_cn": "天怒护手",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Darkreaver Menace",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 20134,
+      "name_cn": "天怒头盔",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：The Darkreaver Menace",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 20512,
+      "name_cn": "神圣宝珠",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Forging the Mightstone（Wailing Caverns）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 20521,
+      "name_cn": "怒火面甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：巫毒羽毛",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 21318,
+      "name_cn": "大地守望者手套",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Winterfall Activity",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 21319,
+      "name_cn": "寻路者手套",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Winterfall Activity",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 22149,
+      "name_cn": "食人魔的魔精珠串",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：法尔林的复仇（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 22150,
+      "name_cn": "食人魔的力量珠串",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：法尔林的复仇（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 22272,
+      "name_cn": "森林的拥抱",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：A Better Ingredient",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 226772,
+      "name_cn": "狂野之心系链",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226773,
+      "name_cn": "狂野之心罩帽",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226774,
+      "name_cn": "狂野之心套鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226775,
+      "name_cn": "狂野之心裹腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226776,
+      "name_cn": "狂野之心外套",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226777,
+      "name_cn": "狂野之心手具",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226778,
+      "name_cn": "狂野之心肩甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226779,
+      "name_cn": "狂野之心褶裙",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226780,
+      "name_cn": "狂野之心束腰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226781,
+      "name_cn": "狂野之心软鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226782,
+      "name_cn": "狂野之心腕轮",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226783,
+      "name_cn": "狂野之心的拥抱",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226784,
+      "name_cn": "狂野之心护手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226785,
+      "name_cn": "狂野之心衬肩",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226786,
+      "name_cn": "狂野之心头巾",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226787,
+      "name_cn": "狂野之心短裤",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226788,
+      "name_cn": "狂野之心腕带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226789,
+      "name_cn": "狂野之心束带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226790,
+      "name_cn": "狂野之心肩饰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226791,
+      "name_cn": "狂野之心长裤",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226792,
+      "name_cn": "狂野之心套帽",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226793,
+      "name_cn": "狂野之心拳套",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226794,
+      "name_cn": "狂野之心便鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226795,
+      "name_cn": "狂野之心外衣",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226796,
+      "name_cn": "狂野之心腕铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226797,
+      "name_cn": "狂野之心护腰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226798,
+      "name_cn": "狂野之心肩铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226799,
+      "name_cn": "狂野之心腿甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226801,
+      "name_cn": "狂野之心面甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226802,
+      "name_cn": "狂野之心手甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226803,
+      "name_cn": "狂野之心足具",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226804,
+      "name_cn": "狂野之心护甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226825,
+      "name_cn": "暗幕外套",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226826,
+      "name_cn": "暗幕肩甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226827,
+      "name_cn": "暗幕短裤",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226828,
+      "name_cn": "暗幕手甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226829,
+      "name_cn": "暗幕皮帽",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226830,
+      "name_cn": "暗幕护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226831,
+      "name_cn": "暗幕足垫",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226832,
+      "name_cn": "暗幕腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226857,
+      "name_cn": "英勇战靴",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226858,
+      "name_cn": "英勇肩铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226859,
+      "name_cn": "英勇腿铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226860,
+      "name_cn": "英勇头冠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226861,
+      "name_cn": "英勇护手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226862,
+      "name_cn": "英勇胸甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226863,
+      "name_cn": "英勇护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226864,
+      "name_cn": "英勇腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226865,
+      "name_cn": "英勇腕铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226866,
+      "name_cn": "英勇腰铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226867,
+      "name_cn": "英勇肩甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226868,
+      "name_cn": "英勇腿甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226869,
+      "name_cn": "英勇护面",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226870,
+      "name_cn": "英勇手铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226871,
+      "name_cn": "英勇军靴",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226872,
+      "name_cn": "英勇护胸",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226881,
+      "name_cn": "兽王足具",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226882,
+      "name_cn": "兽王短裤",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226883,
+      "name_cn": "兽王手甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226884,
+      "name_cn": "兽王护肩",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226885,
+      "name_cn": "兽王护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226886,
+      "name_cn": "兽王外套",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226887,
+      "name_cn": "兽王罩帽",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226888,
+      "name_cn": "兽王腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226905,
+      "name_cn": "死雾腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226906,
+      "name_cn": "死雾长袍",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226907,
+      "name_cn": "死雾护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226908,
+      "name_cn": "死雾便鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226909,
+      "name_cn": "死雾面具",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226910,
+      "name_cn": "死雾护腿",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226911,
+      "name_cn": "死雾裹手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226912,
+      "name_cn": "死雾衬肩",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226929,
+      "name_cn": "巫师护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226930,
+      "name_cn": "巫师护手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226931,
+      "name_cn": "巫师便鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226932,
+      "name_cn": "巫师长袍",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226933,
+      "name_cn": "巫师护腿",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226934,
+      "name_cn": "巫师腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226935,
+      "name_cn": "巫师头冠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226936,
+      "name_cn": "巫师衬肩",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226945,
+      "name_cn": "坚贞长袍",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226946,
+      "name_cn": "坚贞长裙",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226947,
+      "name_cn": "坚贞头冠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226948,
+      "name_cn": "坚贞腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226949,
+      "name_cn": "坚贞护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226950,
+      "name_cn": "坚贞手套",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226951,
+      "name_cn": "坚贞衬肩",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226952,
+      "name_cn": "坚贞便鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226953,
+      "name_cn": "坚贞束腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226954,
+      "name_cn": "坚贞束腰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226955,
+      "name_cn": "坚贞肩饰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226956,
+      "name_cn": "坚贞护腿",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226957,
+      "name_cn": "坚贞罩帽",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226958,
+      "name_cn": "坚贞护手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226959,
+      "name_cn": "坚贞软鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226960,
+      "name_cn": "坚贞罩袍",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226969,
+      "name_cn": "魂铸肩铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226970,
+      "name_cn": "魂铸护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226971,
+      "name_cn": "魂铸腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226972,
+      "name_cn": "魂铸腿甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226973,
+      "name_cn": "魂铸胸甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226974,
+      "name_cn": "魂铸战靴",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226975,
+      "name_cn": "魂铸护手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226976,
+      "name_cn": "魂铸巨盔",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226977,
+      "name_cn": "魂铸束腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226978,
+      "name_cn": "魂铸束腰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226979,
+      "name_cn": "魂铸肩饰",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226980,
+      "name_cn": "魂铸护腿",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226981,
+      "name_cn": "魂铸头冠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226982,
+      "name_cn": "魂铸拳甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226983,
+      "name_cn": "魂铸足具",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226984,
+      "name_cn": "魂铸拥怀",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226985,
+      "name_cn": "魂铸腕铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226986,
+      "name_cn": "魂铸腰铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226987,
+      "name_cn": "魂铸肩甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226988,
+      "name_cn": "魂铸腿铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226989,
+      "name_cn": "魂铸面甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226990,
+      "name_cn": "魂铸手铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226991,
+      "name_cn": "魂铸军靴",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 226992,
+      "name_cn": "魂铸胸铠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227001,
+      "name_cn": "五雷护腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227002,
+      "name_cn": "五雷罩帽",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227003,
+      "name_cn": "五雷肩甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227004,
+      "name_cn": "五雷外套",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227005,
+      "name_cn": "五雷褶裙",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227006,
+      "name_cn": "五雷护手",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227007,
+      "name_cn": "五雷软鞋",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227008,
+      "name_cn": "五雷腰带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227009,
+      "name_cn": "五雷腕带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227010,
+      "name_cn": "五雷系链",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227011,
+      "name_cn": "五雷披肩",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227012,
+      "name_cn": "五雷护腿",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227013,
+      "name_cn": "五雷头冠",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227014,
+      "name_cn": "五雷之握",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227015,
+      "name_cn": "五雷护胫",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227016,
+      "name_cn": "五雷外衣",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227017,
+      "name_cn": "五雷束腕",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227018,
+      "name_cn": "五雷束带",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227019,
+      "name_cn": "五雷肩甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227020,
+      "name_cn": "五雷腿甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227021,
+      "name_cn": "五雷面甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227022,
+      "name_cn": "五雷拳甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227023,
+      "name_cn": "五雷足具",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 227024,
+      "name_cn": "五雷链甲",
+      "old_req_level": 0,
+      "new_req_level": null,
+      "category": "t05",
+      "status": "no_equip_req_on_tooltip",
+      "note": "无限服 T0.5 物品提示本身没有装备需求等级。能否拿到取决于 T0 升级任务线，任务接取等级待核验，不把物品需求等级写成 60。"
+    },
+    {
+      "item_id": 260205,
+      "name_cn": "上层精灵研究石板",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Your Final Reward（Azshara）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 260211,
+      "name_cn": "恐慌之手",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Deadliest Catch（Azshara）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 260212,
+      "name_cn": "坏帽子",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Deadliest Catch（Azshara）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 260216,
+      "name_cn": "衔尾蛇戒指",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Blackmaw Reclamation（Blackmaw Hold）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 260217,
+      "name_cn": "鹰首徽记之戒",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Blackmaw Reclamation（Blackmaw Hold）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 260218,
+      "name_cn": "罪犯的终结",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Blackmaw Reclamation（Blackmaw Hold）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 260219,
+      "name_cn": "雕饰戒指",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Blackmaw Reclamation（Blackmaw Hold）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 270115,
+      "name_cn": "自由与悲伤护腿",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Jammal'an the Prophet（沉没的神庙）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 270124,
+      "name_cn": "扭木护腕",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Lethtendris's Web（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 270125,
+      "name_cn": "萨特皮腕轮",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Lethtendris's Web（厄运之槌）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 270225,
+      "name_cn": "卫兵队长的项链",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Job Opening: Guard Captain of Revantusk Village（The Hinterlands）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 270275,
+      "name_cn": "净化过的邪枝徽章",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Saving Sharpbeak（The Hinterlands）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 270276,
+      "name_cn": "净化过的邪枝塑像",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Saving Sharpbeak（The Hinterlands）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 275390,
+      "name_cn": "浅滩护腕",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Water of Hyjal（Mount Hyjal）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 275736,
+      "name_cn": "维罕的号角",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Work Well Done（Mount Hyjal）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 275737,
+      "name_cn": "隐士的肩甲",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Work Well Done（Mount Hyjal）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 275738,
+      "name_cn": "杰雷曼的饰物",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Return to Jereman（Mount Hyjal）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 275837,
+      "name_cn": "邪击的闪烁火焰",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：A Revenge Now Bitter（Mount Hyjal）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 277202,
+      "name_cn": "神器搜寻者坠饰",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Greater Friend of the Library",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 279905,
+      "name_cn": "暴掠龙皮便鞋",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Panic at the Digsite（塑造者之台（无限服新本））",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 279906,
+      "name_cn": "强效皮靴",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Crystalline Elements（塑造者之台（无限服新本））",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 279910,
+      "name_cn": "屠兽者三叉戟",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Mapping the Way Forward（塑造者之台（无限服新本））",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    },
+    {
+      "item_id": 281588,
+      "name_cn": "自然的裁汰",
+      "old_req_level": 0,
+      "new_req_level": 0,
+      "category": "quest_reward",
+      "status": "verified_no_equip_req_quest_gated",
+      "quest_min_level": null,
+      "quest_min_level_status": "unverified",
+      "source_text_cn": "任务：Head Scratcher（Mount Hyjal）",
+      "note": "任务奖励物品本身无装备需求等级（req_level=0），实际受任务接取最低等级限制（各任务精确无限服接取等级待后续逐条核验）。"
+    }
+  ]
+}

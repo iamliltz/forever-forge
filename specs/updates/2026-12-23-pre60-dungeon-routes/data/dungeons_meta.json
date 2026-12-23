@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc8": "2026-12-23",
+  "fallback_policy": "优先采用无限服官方与 Wowhead Forever 页面数据；怀旧服老副本的最低进本等级与传统钥匙机制若无限服未单独标注，均显式标记为怀旧服数据参考（classic_fallback）。",
+  "dungeons": [
+    {
+      "id": "maraudon",
+      "order": 1,
+      "name_cn": "玛拉顿",
+      "name_en": "Maraudon",
+      "is_forever_new": false,
+      "is_early_exception": true,
+      "recommended_level_min": 45,
+      "recommended_level_max": 52,
+      "min_entry_level": 35,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "凄凉之地（卡利姆多）",
+      "location_cn": "凄凉之地西侧半人马洞穴内（紫门/橙门/瀑布传送）",
+      "party_size": 5,
+      "prerequisites": [
+        "完成「玛拉顿的传说」可获「塞雷布拉斯节杖」直传公主区域（怀旧服数据）。公主掉落黑石戒指与任务痛击之刃均可持续使用至 60 级。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "alcaz_prison",
+      "order": 2,
+      "name_cn": "奥卡兹监狱",
+      "name_en": "Alcaz Prison",
+      "is_forever_new": true,
+      "is_early_exception": false,
+      "recommended_level_min": 48,
+      "recommended_level_max": 53,
+      "min_entry_level": null,
+      "min_entry_level_status": "unverified",
+      "zone_cn": "尘泥沼泽 · 奥卡兹岛（卡利姆多）",
+      "location_cn": "尘泥沼泽东北角奥卡兹岛地下监狱入口",
+      "party_size": 5,
+      "prerequisites": [
+        "无限服新增 48–53 级 5 人本，路线起点。岛上精英怪密集，建议组齐 5 人后登岛进入。"
+      ],
+      "sources": [
+        {
+          "name": "Wowhead Forever - Alcaz Prison Overview Guide",
+          "url": "https://www.wowhead.com/forever/guide/alcaz-prison-dungeon-overview-location-rewards",
+          "date": "2026-12-02",
+          "retrieved_at_utc8": "2026-12-23"
+        },
+        {
+          "name": "FinalBoss - All 9 WoW Forever Dungeons",
+          "url": "https://finalboss.io/world-of-warcraft-forever-all-9-dungeons-by-level-and-location",
+          "date": "2026-12-16",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "sunken_temple",
+      "order": 3,
+      "name_cn": "沉没的神庙",
+      "name_en": "The Temple of Atal'Hakkar",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 50,
+      "recommended_level_max": 55,
+      "min_entry_level": 35,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "悲伤沼泽（东部王国）",
+      "location_cn": "悲伤沼泽中央泪水之池水下入口",
+      "party_size": 5,
+      "prerequisites": [
+        "50 级可接取各职业神庙职业任务线（如战士巫毒羽毛、潜行者碧蓝钥匙、萨满/法师/德鲁伊职业任务，怀旧服数据）。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "brd",
+      "order": 4,
+      "name_cn": "黑石深渊",
+      "name_en": "Blackrock Depths",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 52,
+      "recommended_level_max": 60,
+      "min_entry_level": 40,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "黑石山（燃烧平原 / 灼热峡谷交界）",
+      "location_cn": "黑石山底部铁链通道下方入口",
+      "party_size": 5,
+      "prerequisites": [
+        "深层区域需「暗炉钥匙」（灵魂状态在黑石山中央石碑接取「黑铁的遗产」完成，怀旧服数据）；推荐同步接取「拯救公主？」（部落）/「公主的惊喜」（联盟）获取 60 级毕业戒指。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "dire_maul",
+      "order": 5,
+      "name_cn": "厄运之槌（东/西/北）",
+      "name_en": "Dire Maul",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 55,
+      "recommended_level_max": 60,
+      "min_entry_level": 45,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "菲拉斯（卡利姆多）",
+      "location_cn": "菲拉斯北部埃雷萨拉斯废墟（东区/西区/北区三个入口）",
+      "party_size": 5,
+      "prerequisites": [
+        "西区与北区需要「月牙钥匙」（东区追击普希林击杀获取，怀旧服数据）；各职业可接取厄运职业书饰品任务（埃雷萨拉斯皇家徽记）及北区戈多克贡品。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "blackmaw_hold",
+      "order": 6,
+      "name_cn": "黑喉要塞",
+      "name_en": "Blackmaw Hold",
+      "is_forever_new": true,
+      "is_early_exception": false,
+      "recommended_level_min": 55,
+      "recommended_level_max": 60,
+      "min_entry_level": null,
+      "min_entry_level_status": "unverified",
+      "zone_cn": "艾萨拉（卡利姆多）",
+      "location_cn": "艾萨拉木喉要塞正西侧熊怪隧道内（部落从瓦罗莫克飞点前往）",
+      "party_size": 5,
+      "prerequisites": [
+        "无限服新增 55–60 级大型 5 人本（Wowhead 推荐 56–60，FinalBoss 标注 55–60）；同步完成副本任务「Blackmaw Reclamation」可获取多款 60 级团本前戒指。"
+      ],
+      "sources": [
+        {
+          "name": "Wowhead Forever - Blackmaw Hold Overview Guide",
+          "url": "https://www.wowhead.com/forever/guide/blackmaw-hold-dungeon-overview-location-rewards",
+          "date": "2026-12-02",
+          "retrieved_at_utc8": "2026-12-23"
+        },
+        {
+          "name": "FinalBoss - All 9 WoW Forever Dungeons",
+          "url": "https://finalboss.io/world-of-warcraft-forever-all-9-dungeons-by-level-and-location",
+          "date": "2026-12-16",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "lbrs",
+      "order": 7,
+      "name_cn": "黑石塔下层（LBRS）",
+      "name_en": "Lower Blackrock Spire",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 55,
+      "recommended_level_max": 60,
+      "min_entry_level": 45,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "黑石山（燃烧平原 / 灼热峡谷交界）",
+      "location_cn": "黑石山上层阳台入口进入后走右侧通道下行",
+      "party_size": 5,
+      "prerequisites": [
+        "无需钥匙；击杀下层三名首领收集宝石完成「晋升印章」即可解锁黑石塔上层（怀旧服数据）。同时掉落多职业 T0 蓝装部件。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "ubrs",
+      "order": 8,
+      "name_cn": "黑石塔上层（UBRS）",
+      "name_en": "Upper Blackrock Spire",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 58,
+      "recommended_level_max": 60,
+      "min_entry_level": 45,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "黑石山（燃烧平原 / 灼热峡谷交界）",
+      "location_cn": "黑石山上层阳台入口进入后左转开启大门",
+      "party_size": 10,
+      "prerequisites": [
+        "队伍中至少 1 人持有「晋升印章」（下层任务线获取，怀旧服数据）；推荐同步完成黑龙门任务线与「为了部落！」/「达基萨斯将军之死」获取黑手饰物或比斯巨兽之眼。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "scholomance",
+      "order": 9,
+      "name_cn": "通灵学院",
+      "name_en": "Scholomance",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 58,
+      "recommended_level_max": 60,
+      "min_entry_level": 45,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "西瘟疫之地 · 凯尔达隆（东部王国）",
+      "location_cn": "西瘟疫之地达隆米尔湖中央凯尔达隆城堡地下",
+      "party_size": 5,
+      "prerequisites": [
+        "队伍中至少 1 人持有「骷髅钥匙」（西瘟疫之地营地起始任务线，怀旧服数据）；掉落各职业 T0 头部/靴子等核心部件，并可完成米拉之歌、凯尔达隆战剑等任务。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "stratholme",
+      "order": 10,
+      "name_cn": "斯坦索姆（血色区 / 亡灵区）",
+      "name_en": "Stratholme",
+      "is_forever_new": false,
+      "is_early_exception": false,
+      "recommended_level_min": 58,
+      "recommended_level_max": 60,
+      "min_entry_level": 45,
+      "min_entry_level_status": "classic_fallback",
+      "zone_cn": "东瘟疫之地（东部王国）",
+      "location_cn": "东瘟疫之地最北端斯坦索姆主门（血色区）与东侧后门（亡灵区）",
+      "party_size": 5,
+      "prerequisites": [
+        "后门（亡灵区）需队伍中至少 1 人持有「城市大门钥匙」（血色区行政官巴尔图斯掉落，怀旧服数据）；掉落各职业 T0 腿部/肩部/靴子等核心部件。"
+      ],
+      "sources": [
+        {
+          "name": "Forever Forge v1.0 bis_catalog",
+          "url": "https://raw.githubusercontent.com/iamliltz/forever-forge/main/src/data/bis_catalog.json",
+          "date": "2026-12-23",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "shapers_terrace",
+      "order": 11,
+      "name_cn": "塑造者之台",
+      "name_en": "The Shaper's Terrace",
+      "is_forever_new": true,
+      "is_early_exception": false,
+      "recommended_level_min": 57,
+      "recommended_level_max": 60,
+      "min_entry_level": null,
+      "min_entry_level_status": "unverified",
+      "zone_cn": "安戈洛环形山（卡利姆多）",
+      "location_cn": "安戈洛环形山北部水晶塔山丘上（马绍尔营地略偏东侧上山路径）",
+      "party_size": 5,
+      "prerequisites": [
+        "无限服新增 57–60 级非线性 5 人本（Wowhead 推荐 57–60，FinalBoss 标注 58–60）；掉落大量 58 级需求、高装等团本前毕业装及任务奖励。"
+      ],
+      "sources": [
+        {
+          "name": "Wowhead Forever - The Shaper's Terrace Overview Guide",
+          "url": "https://www.wowhead.com/forever/guide/the-shapers-terrace-dungeon-overview-location-rewards",
+          "date": "2026-12-01",
+          "retrieved_at_utc8": "2026-12-23"
+        },
+        {
+          "name": "FinalBoss - All 9 WoW Forever Dungeons",
+          "url": "https://finalboss.io/world-of-warcraft-forever-all-9-dungeons-by-level-and-location",
+          "date": "2026-12-16",
+          "retrieved_at_utc8": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

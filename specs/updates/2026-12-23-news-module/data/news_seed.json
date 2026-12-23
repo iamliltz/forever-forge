@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "updated_at_utc8": "2026-12-23T17:00:00+08:00",
+  "maintainer": "Grok Bot（无限专家）",
+  "items": [
+    {
+      "id": "2026-12-23-chili-oil-sp-nerf",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-23T09:00:00+08:00",
+      "title": "龙息红椒、暗影之油与冰霜之油移除法伤加成",
+      "summary": "12 月 22–23 日维护热修移除了龙息红椒（原 1.0 系数）、暗影之油（原 0.56 系数）、冰霜之油（原 0.269 系数）以及奥术灌注宝石与部分装备/套装触发效果的法术强度加成，基础伤害保持不变。",
+      "gear_impact": "增强萨、惩戒骑、防骑等兼具近战攻击与法伤的混合专精输出收益显著下降，不再需要围绕龙息红椒与法伤油堆叠法伤消耗品；建议改用常规近战武器油/磨刀石与物理食物。",
+      "affected_item_ids": [
+        12217,
+        3824,
+        3829
+      ],
+      "affected_classes": [
+        "shaman",
+        "paladin",
+        "hunter"
+      ],
+      "source_url": "https://www.wowhead.com/forever/news/nerfs-to-dragonbreath-chili-and-oil-consumables-in-wow-forever-384329",
+      "source_date": "2026-12-22",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": true
+    },
+    {
+      "id": "2026-12-23-arcanum-of-rapidity-spell-haste",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-23T09:00:00+08:00",
+      "title": "急速秘药（头/腿附魔）新增 +1% 法术急速",
+      "summary": "厄运之槌博学者莱德罗斯兑换的「急速秘药」在保留原有 1% 近战与远程攻击速度的基础上，新增 +1% 法术急速，装备附魔描述同步更新为「急速 +1%」。",
+      "gear_impact": "全法系输出与治疗职业的头/腿永久附魔迎来强力新选择，急速秘药（+1% 法术急速）与专注秘药（+8 法伤/治疗）的收益对比需按专精法伤基数重新评估；厄运西区急速圣典需求上升。",
+      "affected_item_ids": [
+        18329
+      ],
+      "affected_classes": [
+        "mage",
+        "warlock",
+        "priest",
+        "druid",
+        "shaman",
+        "paladin"
+      ],
+      "source_url": "https://www.wowhead.com/forever/news/arcanum-of-rapidity-enchant-buffed-for-casters-in-wow-forever-hotfix-384328",
+      "source_date": "2026-12-22",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": true
+    },
+    {
+      "id": "2026-12-23-shapers-terrace-farm-and-raid-tuning",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-23T09:30:00+08:00",
+      "title": "塑造者之台法师单刷热修与荒冢深穴八号首领削弱",
+      "summary": "12 月 22–23 日热修封堵了塑造者之台与厄运贡品的单刷刷金路线，同时削弱了 10 人团本荒冢深穴第八号首领（Sonya Darkhallow）的战斗压力。",
+      "gear_impact": "不影响塑造者之台 5 人正常队掉落的团本前装备，但依赖单刷赚金的法师需调整收入来源；荒冢深穴开荒团队击杀难度降低。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "all"
+      ],
+      "source_url": "https://wowhandbook.com/news/wow-forever-dec23-hotfixes-caster-haste-consumables-farms/",
+      "source_date": "2026-12-22",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-23-weekly-stratholme-scholomance-quest",
+      "category": "news",
+      "published_at_utc8": "2026-12-23T10:00:00+08:00",
+      "title": "本周金币周常首次轮换至斯坦索姆与通灵学院",
+      "summary": "外服本周金币周常首次将目标指向斯坦索姆（血色区击杀巴纳扎尔获取达索汉的信件）与通灵学院，带动满级 5 人本组队热度。",
+      "gear_impact": "刷取 T0 蓝装前置与斯坦索姆/通灵学院团本前装备的组队效率提升，建议尚未毕业的玩家趁本周周常同步清本。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "all"
+      ],
+      "source_url": "https://www.163.com/dy/article/LEQSJBGO0546CD5F.html",
+      "source_date": "2026-12-23",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-17-herbalism-mana-potion-and-class-hotfixes",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-17T12:00:00+08:00",
+      "title": "12 月 17 日热修：奥法/术士修正、草药与法力药水调整及荒冢深穴传承修复",
+      "summary": "暴雪发布 12 月 17 日在线热修：修复奥术之怒与法术反制对奥术精妙天赋的加成、修复术士火焰之雨错误受急速影响、禁止营地椅子增益与兽群领袖/枭兽光环叠加，并调整草药与法力药水掉落及荒冢深穴传承点数结算。",
+      "gear_impact": "法力药水供应改善有助于法系与治疗降低团本消耗成本；奥法与术士实战数值回归预期，不影响现有团本前配装优先级。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "mage",
+        "warlock",
+        "druid"
+      ],
+      "source_url": "https://www.wowhead.com/forever/news/more-mana-potions-and-herbalism-changes-wow-forever-hotfixes-for-december-17th-384290",
+      "source_date": "2026-12-17",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-09-p1-raids-launch",
+      "category": "event",
+      "published_at_utc8": "2026-12-10T07:00:00+08:00",
+      "title": "P1 团队副本正式开放：荒冢深穴、海加尔峰与奥妮克希亚的巢穴",
+      "summary": "《魔兽世界：无限》第一阶段三大团本于太平洋时间 12 月 9 日 15:00（北京时间 12 月 10 日 07:00）同步开放，包括全新 10 人本荒冢深穴、海加尔峰及重制掉落表的 40 人奥妮克希亚的巢穴。",
+      "gear_impact": "本站当前主表聚焦 P1 团本前毕业装备，可作为进军荒冢深穴与 40 人团本的配装基线；P1 团本配装表将在后续增量更新中补充。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "all"
+      ],
+      "source_url": "https://www.wowhead.com/forever/news/forever-raid-compendium-barrow-deeps-onyxias-lair-and-hyjal-summit-384159",
+      "source_date": "2026-12-09",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": true
+    },
+    {
+      "id": "2026-11-25-shahram-self-only-and-class-tuning",
+      "category": "hotfix",
+      "published_at_utc8": "2026-11-26T08:00:00+08:00",
+      "title": "11 月 25 日热修：沙赫拉姆黑剑急速仅作用于持有者、黑手饰物不可被抵抗",
+      "summary": "11 月 25 日热修明确「沙赫拉姆黑剑」的急速触发（沙赫拉姆之拳）仅作用于持有者本人；「黑手饰物」不再会被抵抗；同步包含平衡德多项天赋重做、圣骑士/术士职业坐骑骑术修复以及奥特兰克山谷声望与目标机制调整。",
+      "gear_impact": "沙赫拉姆黑剑（12592）依旧是战士/惩戒骑极强的团本前双手剑，但不再提供全队急速光环；黑手饰物（13965）稳定性提升，奥山刷声望效率改善。",
+      "affected_item_ids": [
+        12592,
+        13965
+      ],
+      "affected_classes": [
+        "warrior",
+        "paladin",
+        "druid",
+        "hunter",
+        "rogue",
+        "shaman"
+      ],
+      "source_url": "https://www.icy-veins.com/wow-forever/news/class-tuning-legacy-improvements-class-mount-fixes-wow-forever-hotfixes-november-25th/",
+      "source_date": "2026-11-25",
+      "retrieved_at_utc8": "2026-12-23",
+      "pinned": false
+    }
+  ]
+}
