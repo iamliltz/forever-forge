@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "luminous-alpha-sc43l",
+    "production": "luminous-alpha-sc43l"
+  }
+}

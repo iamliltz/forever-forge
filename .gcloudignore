@@ -1,0 +1,25 @@
+.git/
+.gitignore
+.env*
+.firebaserc
+specs/
+scripts/
+src/
+index.html
+tsconfig.json
+vite.config.ts
+firebase-blueprint.json
+firestore.rules
+README.md
+# Always keep dist/index.html and dist/assets/
+!dist/
+!dist/**
+# Standard build caches and non-runtime artifacts
+.next/cache/
+node_modules/.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+*.log

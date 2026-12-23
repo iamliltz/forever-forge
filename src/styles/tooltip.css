@@ -1,0 +1,172 @@
+/* Authentic World of Warcraft In-Game Item Tooltip Card */
+.tt-card {
+  background: var(--bg-tooltip);
+  border: 1px solid var(--border-tooltip);
+  border-radius: 8px;
+  padding: 11px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.4);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--q1);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.tt-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.tt-icon-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: #040507;
+}
+.tt-icon-wrap.q2 { border-color: rgba(30, 255, 0, 0.65); }
+.tt-icon-wrap.q3 { border-color: rgba(44, 150, 255, 0.75); }
+.tt-icon-wrap.q4 { border-color: rgba(185, 102, 255, 0.8); }
+.tt-icon-wrap.q5 { border-color: rgba(255, 128, 0, 0.85); }
+
+.tt-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tt-title-block {
+  min-width: 0;
+  flex: 1;
+}
+
+.tt-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+.tt-name.q1 { color: var(--q1); }
+.tt-name.q2 { color: var(--q2); }
+.tt-name.q3 { color: var(--q3); }
+.tt-name.q4 { color: var(--q4); }
+.tt-name.q5 { color: var(--q5); }
+
+.tt-en {
+  font-size: 11px;
+  color: var(--tt-gray);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tt-ilvl {
+  color: var(--tt-gold);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.tt-lr {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--q1);
+}
+
+.tt-white {
+  color: var(--q1);
+}
+
+.tt-green {
+  color: var(--tt-green);
+}
+
+.tt-flavor {
+  color: var(--tt-gold);
+  font-style: italic;
+  font-size: 11.5px;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.tt-set-block {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tt-set-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--tt-gold);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.tt-set-toggle {
+  border: 0;
+  background: rgba(255, 209, 0, 0.1);
+  color: var(--tt-gold);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.tt-set-toggle:hover {
+  background: rgba(255, 209, 0, 0.2);
+}
+
+.tt-set-pieces {
+  margin: 4px 0 6px 10px;
+  color: var(--tt-gray);
+  font-size: 11.5px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 8px;
+}
+
+.tt-set-bonuses {
+  margin-top: 4px;
+  color: var(--tt-gray);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Source Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.tag-pix { background: var(--tag-pix-bg); color: var(--tag-pix-fg); }
+.tag-dung { background: var(--tag-dung-bg); color: var(--tag-dung-fg); }
+.tag-quest { background: var(--tag-quest-bg); color: var(--tag-quest-fg); }
+.tag-av { background: var(--tag-av-bg); color: var(--tag-av-fg); }
+.tag-t05 { background: var(--tag-t05-bg); color: var(--tag-t05-fg); }
+.tag-boe { background: var(--tag-boe-bg); color: var(--tag-boe-fg); }
+.tag-vendor { background: var(--tag-vendor-bg); color: var(--tag-vendor-fg); }
+
+.tag-dual {
+  background: rgba(56, 201, 122, 0.16);
+  color: #79eab0;
+  border: 1px solid rgba(56, 201, 122, 0.3);
+}

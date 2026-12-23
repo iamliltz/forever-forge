@@ -1,0 +1,319 @@
+{
+ "retrieved": "2026-12-23",
+ "sources": [
+  "https://wowforevertalentcalculator.org/classes（2026-11-07 更新，客户端 1.60.1.70755）",
+  "https://wowforeverhandbook.com/classes（2026-12-14 更新）",
+  "https://wowforeverbislist.com/preraid/（37 个专精列表入口，其中 35 个有独立页面）"
+ ],
+ "notes": [
+  "无限服仍然是经典旧世的 9 个职业，没有新职业；2026-11-04/05 上线。",
+  "新增 6 个种族职业组合，例如部落亡灵圣骑士、联盟矮人萨满祭司；新种族天裔（Skyborne）。",
+  "wowforeverbislist 首页写 \"all 37 specs\"，但它的 /preraid/ 索引和 sitemap 实际列出 35 个专精/流派页面（含猎人近战编织、奥火、霜火、神圣震击惩戒、战斗匕首、恶魔学识火焰/暗影烙印等流派细分）。本资料包按这 35 个页面整理权重；37 与 35 的差异未查明。"
+ ],
+ "classes": [
+  {
+   "id": "warrior",
+   "name_cn": "战士",
+   "alliance_races": [
+    "人类",
+    "矮人",
+    "暗夜精灵",
+    "侏儒",
+    "天裔"
+   ],
+   "horde_races": [
+    "兽人",
+    "亡灵",
+    "牛头人",
+    "巨魔",
+    "天裔"
+   ],
+   "armor": "板甲（40 级起）",
+   "t05_versions": "2 个版本：武器和狂怒、防护",
+   "spec_builds": [
+    {
+     "id": "warrior-arms",
+     "spec_cn": "武器战士"
+    },
+    {
+     "id": "warrior-fury",
+     "spec_cn": "狂怒战士"
+    },
+    {
+     "id": "warrior-protection",
+     "spec_cn": "防护战士"
+    }
+   ]
+  },
+  {
+   "id": "paladin",
+   "name_cn": "圣骑士",
+   "alliance_races": [
+    "人类",
+    "矮人"
+   ],
+   "horde_races": [
+    "亡灵"
+   ],
+   "armor": "板甲（40 级起）",
+   "t05_versions": "3 个版本：神圣、防护、惩戒",
+   "spec_builds": [
+    {
+     "id": "paladin-holy-shock",
+     "spec_cn": "惩戒圣骑士（神圣震击流）"
+    },
+    {
+     "id": "paladin-holy",
+     "spec_cn": "神圣圣骑士"
+    },
+    {
+     "id": "paladin-protection",
+     "spec_cn": "防护圣骑士"
+    },
+    {
+     "id": "paladin-retribution",
+     "spec_cn": "惩戒圣骑士"
+    }
+   ]
+  },
+  {
+   "id": "hunter",
+   "name_cn": "猎人",
+   "alliance_races": [
+    "人类",
+    "矮人",
+    "暗夜精灵",
+    "天裔"
+   ],
+   "horde_races": [
+    "兽人",
+    "牛头人",
+    "巨魔",
+    "天裔"
+   ],
+   "armor": "锁甲（40 级起）",
+   "t05_versions": "1 个版本",
+   "spec_builds": [
+    {
+     "id": "hunter-beast-mastery",
+     "spec_cn": "野兽控制猎人"
+    },
+    {
+     "id": "hunter-marksmanship",
+     "spec_cn": "射击猎人"
+    },
+    {
+     "id": "hunter-survival-melee",
+     "spec_cn": "生存猎人（近战）"
+    },
+    {
+     "id": "hunter-survival",
+     "spec_cn": "生存猎人"
+    },
+    {
+     "id": "hunter-sv-weave",
+     "spec_cn": "生存猎人（近战编织）"
+    }
+   ]
+  },
+  {
+   "id": "rogue",
+   "name_cn": "潜行者",
+   "alliance_races": [
+    "人类",
+    "矮人",
+    "暗夜精灵",
+    "侏儒",
+    "天裔"
+   ],
+   "horde_races": [
+    "兽人",
+    "亡灵",
+    "巨魔",
+    "天裔"
+   ],
+   "armor": "皮甲",
+   "t05_versions": "1 个版本",
+   "spec_builds": [
+    {
+     "id": "rogue-assassination",
+     "spec_cn": "刺杀潜行者"
+    },
+    {
+     "id": "rogue-combat-daggers",
+     "spec_cn": "战斗潜行者（匕首）"
+    },
+    {
+     "id": "rogue-combat",
+     "spec_cn": "战斗潜行者"
+    },
+    {
+     "id": "rogue-subtlety",
+     "spec_cn": "敏锐潜行者"
+    }
+   ]
+  },
+  {
+   "id": "priest",
+   "name_cn": "牧师",
+   "alliance_races": [
+    "人类",
+    "矮人",
+    "暗夜精灵",
+    "侏儒"
+   ],
+   "horde_races": [
+    "亡灵",
+    "巨魔"
+   ],
+   "armor": "布甲",
+   "t05_versions": "2 个版本：戒律和神圣、暗影",
+   "spec_builds": [
+    {
+     "id": "priest-discipline",
+     "spec_cn": "戒律牧师"
+    },
+    {
+     "id": "priest-holy",
+     "spec_cn": "神圣牧师"
+    },
+    {
+     "id": "priest-shadow",
+     "spec_cn": "暗影牧师"
+    }
+   ]
+  },
+  {
+   "id": "shaman",
+   "name_cn": "萨满祭司",
+   "alliance_races": [
+    "矮人"
+   ],
+   "horde_races": [
+    "兽人",
+    "牛头人",
+    "巨魔",
+    "天裔"
+   ],
+   "armor": "锁甲（40 级起）",
+   "t05_versions": "3 个版本：元素、增强、恢复",
+   "spec_builds": [
+    {
+     "id": "shaman-elemental",
+     "spec_cn": "元素萨满祭司"
+    },
+    {
+     "id": "shaman-enhancement",
+     "spec_cn": "增强萨满祭司"
+    },
+    {
+     "id": "shaman-restoration",
+     "spec_cn": "恢复萨满祭司"
+    }
+   ]
+  },
+  {
+   "id": "mage",
+   "name_cn": "法师",
+   "alliance_races": [
+    "人类",
+    "侏儒",
+    "天裔"
+   ],
+   "horde_races": [
+    "兽人",
+    "亡灵",
+    "巨魔"
+   ],
+   "armor": "布甲",
+   "t05_versions": "1 个版本",
+   "spec_builds": [
+    {
+     "id": "mage-arcane-fire",
+     "spec_cn": "奥火法师"
+    },
+    {
+     "id": "mage-arcane",
+     "spec_cn": "奥术法师"
+    },
+    {
+     "id": "mage-fire",
+     "spec_cn": "火焰法师"
+    },
+    {
+     "id": "mage-frost",
+     "spec_cn": "冰霜法师"
+    },
+    {
+     "id": "mage-frostfire",
+     "spec_cn": "霜火法师"
+    }
+   ]
+  },
+  {
+   "id": "warlock",
+   "name_cn": "术士",
+   "alliance_races": [
+    "人类",
+    "侏儒"
+   ],
+   "horde_races": [
+    "兽人",
+    "亡灵",
+    "巨魔"
+   ],
+   "armor": "布甲",
+   "t05_versions": "1 个版本",
+   "spec_builds": [
+    {
+     "id": "warlock-affliction",
+     "spec_cn": "痛苦术士"
+    },
+    {
+     "id": "warlock-demonology-shadow",
+     "spec_cn": "恶魔学识术士（暗影烙印）"
+    },
+    {
+     "id": "warlock-demonology",
+     "spec_cn": "恶魔学识术士（火焰烙印）"
+    },
+    {
+     "id": "warlock-destruction",
+     "spec_cn": "毁灭术士"
+    }
+   ]
+  },
+  {
+   "id": "druid",
+   "name_cn": "德鲁伊",
+   "alliance_races": [
+    "暗夜精灵",
+    "天裔"
+   ],
+   "horde_races": [
+    "牛头人",
+    "天裔"
+   ],
+   "armor": "皮甲",
+   "t05_versions": "4 个版本：平衡、野性输出、野性坦克、恢复",
+   "spec_builds": [
+    {
+     "id": "druid-balance",
+     "spec_cn": "平衡德鲁伊"
+    },
+    {
+     "id": "druid-feral-dps",
+     "spec_cn": "野性德鲁伊（输出/猫）"
+    },
+    {
+     "id": "druid-feral-tank",
+     "spec_cn": "野性德鲁伊（坦克/熊）"
+    },
+    {
+     "id": "druid-restoration",
+     "spec_cn": "恢复德鲁伊"
+    }
+   ]
+  }
+ ]
+}

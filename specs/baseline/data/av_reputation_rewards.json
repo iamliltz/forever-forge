@@ -1,0 +1,80 @@
+{
+ "retrieved": "2026-12-23",
+ "sources": [
+  "https://rankedboost.com/world-of-warcraft/forever/reputation/frostwolf-clan/",
+  "https://rankedboost.com/world-of-warcraft/forever/reputation/stormpike-guard/"
+ ],
+ "notes": [
+  "部落对应霜狼氏族，商人 Grunnda Wolfheart 和 Jekyll Flandring（奥特兰克山脉 62.8, 59.3）；联盟对应雷矛卫队，商人 Gaelden Hammersmith 和 Thanthaldis Snowgleam。",
+  "两边崇拜档的装备相同（除坐骑：部落 Horn of the Frostwolf Howler，联盟 Stormpike Battle Charger，各 200g）。",
+  "RankedBoost 标注多件崇拜装备在无限服有改动（Changed），属性需按物品 ID 重新核对。",
+  "价格为列表标价，声望折扣未计入。"
+ ],
+ "exalted_rewards_both_factions": [
+  {
+   "name_en": "Don Julio's Band",
+   "slot": "手指",
+   "price": "75g 55s 55c"
+  },
+  {
+   "name_en": "Don Rodrigo's Band",
+   "slot": "手指",
+   "price": "75g 55s 55c"
+  },
+  {
+   "name_en": "Lei of the Lifegiver",
+   "slot": "副手",
+   "price": "50g"
+  },
+  {
+   "name_en": "The Immovable Object",
+   "slot": "副手 盾",
+   "price": "79g 52s 97c"
+  },
+  {
+   "name_en": "The Lobotomizer",
+   "slot": "单手 匕首",
+   "price": "125g 66s 18c"
+  },
+  {
+   "name_en": "The Unstoppable Force",
+   "slot": "双手 锤",
+   "price": "156g 49s"
+  },
+  {
+   "name_en": "Therazane's Touch",
+   "slot": "副手",
+   "price": "50g"
+  },
+  {
+   "name_en": "Tome of Arcane Domination",
+   "slot": "副手",
+   "price": "50g"
+  },
+  {
+   "name_en": "Tome of Fiery Arcana",
+   "slot": "副手",
+   "price": "50g"
+  },
+  {
+   "name_en": "Tome of Shadow Force",
+   "slot": "副手",
+   "price": "50g"
+  },
+  {
+   "name_en": "Tome of the Ice Lord",
+   "slot": "副手",
+   "price": "50g"
+  }
+ ],
+ "revered_horde": [
+  "Frostbite 单手斧 31g 99s 95c",
+  "Glacial Blade 单手匕首 31g 53s 29c",
+  "Whiteout Staff 双手杖 39g 70s 57c"
+ ],
+ "revered_alliance": [
+  "Crackling Staff 双手杖 39g 85s 25c",
+  "Electrified Dagger 单手匕首 31g 65s 3c",
+  "Stormstrike Hammer 单手锤 32g 11s 37c"
+ ]
+}

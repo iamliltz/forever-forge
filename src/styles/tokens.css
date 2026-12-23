@@ -1,0 +1,170 @@
+:root {
+  /* Palette: Forged Azerothian Obsidian & Burnished Brass Armory */
+  --bg-canvas: #0b0e14;
+  --bg-canvas-top: #18140d;
+  --bg-surface: #121722;
+  --bg-surface-alt: #171d2b;
+  --bg-elevated: #1d2536;
+  --bg-tooltip: #090c12;
+  --bg-inset: #0e131c;
+
+  --border-subtle: rgba(224, 198, 142, 0.12);
+  --border-strong: rgba(224, 198, 142, 0.28);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-tooltip: rgba(208, 196, 168, 0.32);
+
+  --ink-primary: #f2ece0;
+  --ink-secondary: #b8b2a6;
+  --ink-muted: #7f8796;
+  --ink-gold: #e6ba63;
+  --ink-gold-soft: #c9a154;
+
+  --accent-brass: #d9a84e;
+  --accent-brass-bright: #f2ca78;
+  --accent-brass-wash: rgba(217, 168, 78, 0.12);
+  --accent-horde: #c9463d;
+  --accent-horde-wash: rgba(201, 70, 61, 0.16);
+  --accent-alliance: #3b82d6;
+  --accent-alliance-wash: rgba(59, 130, 214, 0.16);
+
+  --status-ok: #38c97a;
+  --status-ok-wash: rgba(56, 201, 122, 0.14);
+  --status-warn: #ebb44c;
+  --status-warn-wash: rgba(235, 180, 76, 0.14);
+  --status-danger: #e35d52;
+  --status-danger-wash: rgba(227, 93, 82, 0.14);
+
+  /* Authentic WoW Tooltip Quality Colors */
+  --q1: #f2f2f2;
+  --q2: #1eff00;
+  --q3: #2c96ff;
+  --q4: #b966ff;
+  --q5: #ff8000;
+  --tt-green: #1eff00;
+  --tt-gold: #ffd100;
+  --tt-gray: #8f96a0;
+
+  /* Source tags */
+  --tag-pix-bg: rgba(56, 136, 232, 0.18);
+  --tag-pix-fg: #7cb9ff;
+  --tag-dung-bg: rgba(154, 108, 224, 0.16);
+  --tag-dung-fg: #cab2f5;
+  --tag-quest-bg: rgba(48, 184, 108, 0.16);
+  --tag-quest-fg: #6ee0a1;
+  --tag-av-bg: rgba(224, 132, 54, 0.18);
+  --tag-av-fg: #ffb978;
+  --tag-t05-bg: rgba(228, 178, 64, 0.2);
+  --tag-t05-fg: #f8d47c;
+  --tag-boe-bg: rgba(224, 78, 70, 0.18);
+  --tag-boe-fg: #ff9c94;
+  --tag-vendor-bg: rgba(150, 160, 176, 0.16);
+  --tag-vendor-fg: #cfd5df;
+
+  /* Typography */
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Cinzel', 'Noto Sans SC', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Elevation & Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.36);
+  --shadow-tooltip: 0 12px 32px rgba(0, 0, 0, 0.65);
+
+  /* Layout */
+  --max-width: 1380px;
+  --header-offset: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 100% 420px at 50% -120px, rgba(217, 168, 78, 0.14), transparent 70%),
+    radial-gradient(ellipse 65% 320px at 8% 0%, rgba(44, 102, 168, 0.08), transparent 65%),
+    var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: #7ab8ff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 168, 78, 0.28);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 168, 78, 0.48);
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #0b0e14 !important;
+  }
+}

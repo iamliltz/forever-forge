@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "GearProgress": {
+      "title": "GearProgress",
+      "description": "User's character preferences and note per class and faction.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "classId": {
+          "type": "string",
+          "description": "One of the 9 WoW classes.",
+          "pattern": "^(warrior|paladin|hunter|rogue|priest|shaman|mage|warlock|druid)$"
+        },
+        "activeSpecId": {
+          "type": "string",
+          "description": "Active spec build ID.",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]{3,64}$"
+        },
+        "secondarySpecId": {
+          "type": "string",
+          "description": "Optional dual-spec comparison build ID, or empty string.",
+          "maxLength": 64
+        },
+        "faction": {
+          "type": "string",
+          "description": "horde or alliance.",
+          "pattern": "^(horde|alliance)$"
+        },
+        "ruleset": {
+          "type": "string",
+          "description": "pvp or pve.",
+          "pattern": "^(pvp|pve)$"
+        },
+        "region": {
+          "type": "string",
+          "description": "cn, us, or eu.",
+          "pattern": "^(cn|us|eu)$"
+        },
+        "characterNote": {
+          "type": "string",
+          "description": "Optional user note for this character/gear plan.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server Timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server Timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "classId",
+        "activeSpecId",
+        "secondarySpecId",
+        "faction",
+        "ruleset",
+        "region",
+        "characterNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ObtainedItem": {
+      "title": "ObtainedItem",
+      "description": "Single obtained gear checklist item stored under gear_progress/{progressId}/obtained/{itemKey}.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128
+        },
+        "itemKey": {
+          "type": "string",
+          "description": "Canonical (t0_)?{slot}_{itemId} key.",
+          "maxLength": 40,
+          "pattern": "^(t0_)?(head|neck|shoulder|back|chest|wrist|hands|waist|legs|feet|finger1|finger2|trinket1|trinket2|mainhand|offhand|ranged|relic)_[0-9]{1,7}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server Timestamp when marked obtained."
+        }
+      },
+      "required": ["ownerId", "itemKey", "createdAt"]
+    },
+    "BoePriceReport": {
+      "title": "BoePriceReport",
+      "description": "Player-submitted Auction House buyout/median snapshot for a BoE item in a specific CN market.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the reporter.",
+          "maxLength": 128
+        },
+        "itemId": {
+          "type": "integer",
+          "description": "WoW Forever item ID."
+        },
+        "itemNameCn": {
+          "type": "string",
+          "description": "Chinese item name.",
+          "maxLength": 100
+        },
+        "market": {
+          "type": "string",
+          "description": "Market identifier.",
+          "pattern": "^(cn_pvp_horde|cn_pvp_alliance|cn_pve_horde|cn_pve_alliance)$"
+        },
+        "minBuyoutCopper": {
+          "type": "integer",
+          "description": "Minimum buyout price in copper."
+        },
+        "medianCopper": {
+          "type": "integer",
+          "description": "Median price in copper (>= minBuyoutCopper)."
+        },
+        "units": {
+          "type": "integer",
+          "description": "Units currently listed on AH."
+        },
+        "scannedAtText": {
+          "type": "string",
+          "description": "Scan timestamp label in UTC+8 (YYYY-MM-DD HH:MM).",
+          "maxLength": 16,
+          "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]) ([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether this snapshot is shared publicly with other signed-in users."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server Timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server Timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "itemId",
+        "itemNameCn",
+        "market",
+        "minBuyoutCopper",
+        "medianCopper",
+        "units",
+        "scannedAtText",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/gear_progress/{progressId}": {
+      "schema": "GearProgress",
+      "description": "Per-user character notes and settings keyed by uid_classId_faction."
+    },
+    "/gear_progress/{progressId}/obtained/{itemKey}": {
+      "schema": "ObtainedItem",
+      "description": "Per-user obtained item markers avoiding unbounded arrays."
+    },
+    "/boe_price_reports/{reportId}": {
+      "schema": "BoePriceReport",
+      "description": "Market Auction House price snapshots for BoE items."
+    }
+  }
+}
