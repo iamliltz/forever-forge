@@ -1423,3 +1423,14 @@
     padding: 8px 11px;
   }
 }
+
+.tag-dual-need {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.route-item-row.is-dual-only,
+.route-shortcut-card.is-dual-only {
+  border-left: 3px solid rgba(56, 189, 248, 0.65);
+}

@@ -951,6 +951,7 @@ export const App: React.FC = () => {
           <Pre60RoutesSection
             activeClass={activeClass}
             activeSpec={activeSpec}
+            dualSpec={dualSpec}
             faction={faction}
             ruleset={ruleset}
             itemsDb={itemsDb}

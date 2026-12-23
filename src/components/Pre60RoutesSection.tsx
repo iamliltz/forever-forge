@@ -2,9 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import rawDungeonsMeta from '../data/dungeons_meta.json';
 import {
   BoePriceSnapshot,
+  BoeT0Shortcut,
   ClassInfo,
   DungeonMeta,
   DungeonRouteItem,
+  DungeonRouteStop,
   DungeonsMetaFile,
   Faction,
   ItemRecord,
@@ -36,9 +38,33 @@ function loadRoutesData(): Promise<Pre60DungeonRoutesFile> {
   return cachedRoutesPromise;
 }
 
+type SpecOwner = 'primary' | 'shared' | 'dual';
+
+interface MergedRouteItem extends DungeonRouteItem {
+  specOwner: SpecOwner;
+  dualSlot?: string;
+  dualSlotCn?: string;
+  dualBisRank?: string;
+  dualSyncItemId?: number;
+  dualT05TargetId?: number | null;
+  dualT05TargetNameCn?: string;
+}
+
+interface MergedRouteStop extends Omit<DungeonRouteStop, 'items'> {
+  items: MergedRouteItem[];
+}
+
+interface MergedBoeT0Shortcut extends BoeT0Shortcut {
+  specOwner: SpecOwner;
+  dualSlot?: string;
+  dualT05TargetId?: number;
+  dualT05TargetNameCn?: string;
+}
+
 interface Pre60RoutesSectionProps {
   activeClass: ClassInfo;
   activeSpec: SpecData;
+  dualSpec?: SpecData;
   faction: Faction;
   ruleset: Ruleset;
   itemsDb: Record<string, ItemRecord>;
@@ -61,7 +87,7 @@ const ROUTE_KIND_LABEL: Record<RouteKind, string> = {
   t0: 'T0 蓝装前置',
 };
 
-function itemSortWeight(it: DungeonRouteItem): number {
+function rankSortWeight(it: DungeonRouteItem): number {
   if (it.route_kind !== 't0') {
     if (it.bis_rank === 'main') return 0;
     if (it.bis_rank === 'alt1') return 1;
@@ -71,9 +97,25 @@ function itemSortWeight(it: DungeonRouteItem): number {
   return 4;
 }
 
+function compareMergedItems(a: MergedRouteItem, b: MergedRouteItem): number {
+  const groupA = a.specOwner === 'dual' ? 1 : 0;
+  const groupB = b.specOwner === 'dual' ? 1 : 0;
+  if (groupA !== groupB) return groupA - groupB;
+
+  const rw = rankSortWeight(a) - rankSortWeight(b);
+  if (rw !== 0) return rw;
+
+  if (a.specOwner !== b.specOwner) {
+    if (a.specOwner === 'shared') return -1;
+    if (b.specOwner === 'shared') return 1;
+  }
+  return a.item_id - b.item_id;
+}
+
 export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
   activeClass,
   activeSpec,
+  dualSpec,
   faction,
   ruleset,
   itemsDb,
@@ -86,6 +128,8 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
   const [routesFile, setRoutesFile] = useState<Pre60DungeonRoutesFile | null>(null);
   const [loadErr, setLoadErr] = useState<string | null>(null);
 
+  const [mergeDual, setMergeDual] = useState(true);
+  const [ownerFilter, setOwnerFilter] = useState<'all' | 'shared' | 'dual'>('all');
   const [hideObtained, setHideObtained] = useState(false);
   const [onlyMainAndT0, setOnlyMainAndT0] = useState(false);
   const [showEarlyException, setShowEarlyException] = useState(true);
@@ -95,6 +139,16 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
   const [showBoeShortcuts, setShowBoeShortcuts] = useState(true);
   const [showExcluded, setShowExcluded] = useState(false);
   const [previewItem, setPreviewItem] = useState<ItemRecord | null>(null);
+
+  useEffect(() => {
+    if (dualSpec) setMergeDual(true);
+  }, [dualSpec?.id]);
+
+  const isDualMerged = Boolean(dualSpec) && mergeDual;
+
+  useEffect(() => {
+    if (!isDualMerged) setOwnerFilter('all');
+  }, [isDualMerged]);
 
   useEffect(() => {
     let alive = true;
@@ -117,6 +171,11 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
   }, []);
 
   const route = routesFile?.routes[activeSpec.id]?.[faction] || null;
+  const dualRoute =
+    isDualMerged && dualSpec ? routesFile?.routes[dualSpec.id]?.[faction] || null : null;
+  const dualShortName = dualSpec
+    ? dualSpec.spec_cn.replace(activeClass.name_cn, '').trim() || dualSpec.spec_cn
+    : '';
   const activeMarket = makeMarketKey(ruleset, faction);
 
   const resolveBoePrice = (itemId: number): BoePriceSnapshot | null => {
@@ -139,55 +198,213 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
     return null;
   };
 
-  const isRouteItemDone = (it: DungeonRouteItem) => {
+  const isMergedItemDone = (it: MergedRouteItem) => {
     if (it.route_kind === 't0') {
-      const t0Done = obtainedSet.has(obtainedKey(`t0_${it.slot}`, it.item_id));
-      const t05Done = obtainedSet.has(obtainedKey(it.slot, it.obtained_sync_item_id));
-      return { t0Done, t05Done, done: t0Done || t05Done };
+      const primaryT0Done = obtainedSet.has(obtainedKey(`t0_${it.slot}`, it.item_id));
+      const dualT0Done = Boolean(
+        it.dualSlot && obtainedSet.has(obtainedKey(`t0_${it.dualSlot}`, it.item_id))
+      );
+      const t0Done = primaryT0Done || dualT0Done;
+      const t05Done =
+        obtainedSet.has(obtainedKey(it.slot, it.obtained_sync_item_id)) ||
+        Boolean(
+          it.dualSlot &&
+            it.dualSyncItemId &&
+            obtainedSet.has(obtainedKey(it.dualSlot, it.dualSyncItemId))
+        );
+      return {
+        t0Done,
+        primaryT0Done,
+        dualT0Done,
+        t05Done,
+        primaryDone: false,
+        dualDone: false,
+        done: t0Done || t05Done,
+      };
     }
-    const done = obtainedSet.has(obtainedKey(it.slot, it.obtained_sync_item_id));
-    return { t0Done: false, t05Done: false, done };
+    const primaryDone = obtainedSet.has(obtainedKey(it.slot, it.obtained_sync_item_id));
+    const dualDone = Boolean(
+      it.dualSlot &&
+        it.dualSyncItemId &&
+        obtainedSet.has(obtainedKey(it.dualSlot, it.dualSyncItemId))
+    );
+    return {
+      t0Done: false,
+      primaryT0Done: false,
+      dualT0Done: false,
+      t05Done: false,
+      primaryDone,
+      dualDone,
+      done: primaryDone || dualDone,
+    };
   };
 
-  const summary = useMemo(() => {
-    if (!route) return { stops: 0, targets: 0, done: 0, shortcuts: 0 };
-    const seenKeys = new Set<string>();
-    let done = 0;
+  const getToggleTarget = (it: MergedRouteItem): { slot: string; id: number } => {
+    if (it.route_kind === 't0') {
+      const { primaryT0Done, dualT0Done } = isMergedItemDone(it);
+      if (it.dualSlot && it.dualSlot !== it.slot && !primaryT0Done && dualT0Done) {
+        return { slot: `t0_${it.dualSlot}`, id: it.item_id };
+      }
+      return { slot: `t0_${it.slot}`, id: it.item_id };
+    }
+    const { primaryDone, dualDone } = isMergedItemDone(it);
+    if (
+      it.specOwner === 'shared' &&
+      it.dualSlot &&
+      it.dualSlot !== it.slot &&
+      !primaryDone &&
+      dualDone &&
+      it.dualSyncItemId
+    ) {
+      return { slot: it.dualSlot, id: it.dualSyncItemId };
+    }
+    return { slot: it.slot, id: it.obtained_sync_item_id };
+  };
+
+  const mergedStops = useMemo<MergedRouteStop[]>(() => {
+    if (!route) return [];
+    const stopMap = new Map<string, { stop: Omit<DungeonRouteStop, 'items'>; itemMap: Map<string, MergedRouteItem> }>();
+
     for (const st of route.stops) {
+      const itemMap = new Map<string, MergedRouteItem>();
       for (const it of st.items) {
-        if (it.route_kind !== 't0' && it.bis_rank !== 'main') continue;
-        const k = `${it.route_kind}_${it.slot}_${it.item_id}`;
-        if (seenKeys.has(k)) continue;
-        seenKeys.add(k);
-        if (isRouteItemDone(it).done) done += 1;
+        const key = `${it.route_kind === 't0' ? 't0' : 'drop'}_${it.item_id}`;
+        if (!itemMap.has(key)) {
+          itemMap.set(key, { ...it, specOwner: 'primary' });
+        }
+      }
+      const { items: _ignored, ...rest } = st;
+      stopMap.set(st.dungeon_id, { stop: rest, itemMap });
+    }
+
+    if (dualRoute) {
+      for (const dst of dualRoute.stops) {
+        let entry = stopMap.get(dst.dungeon_id);
+        if (!entry) {
+          const { items: _ignored, ...rest } = dst;
+          entry = { stop: rest, itemMap: new Map<string, MergedRouteItem>() };
+          stopMap.set(dst.dungeon_id, entry);
+        }
+        for (const dit of dst.items) {
+          const key = `${dit.route_kind === 't0' ? 't0' : 'drop'}_${dit.item_id}`;
+          const existing = entry.itemMap.get(key);
+          if (existing) {
+            existing.specOwner = 'shared';
+            existing.dualSlot = dit.slot;
+            existing.dualSlotCn = dit.slot_cn;
+            existing.dualBisRank = dit.bis_rank;
+            existing.dualSyncItemId = dit.obtained_sync_item_id;
+            existing.dualT05TargetId = dit.t05_target_id;
+            existing.dualT05TargetNameCn = dit.t05_target_name_cn;
+          } else {
+            entry.itemMap.set(key, { ...dit, specOwner: 'dual' });
+          }
+        }
       }
     }
+
+    return Array.from(stopMap.values())
+      .sort((a, b) => a.stop.order - b.stop.order)
+      .map(({ stop, itemMap }) => ({
+        ...stop,
+        items: Array.from(itemMap.values()).sort(compareMergedItems),
+      }));
+  }, [route, dualRoute]);
+
+  const mergedShortcuts = useMemo<MergedBoeT0Shortcut[]>(() => {
+    if (!route) return [];
+    const map = new Map<number, MergedBoeT0Shortcut>();
+    for (const sc of route.boe_t0_shortcuts) {
+      map.set(sc.t0_id, { ...sc, specOwner: 'primary' });
+    }
+    if (dualRoute) {
+      for (const dsc of dualRoute.boe_t0_shortcuts) {
+        const existing = map.get(dsc.t0_id);
+        if (existing) {
+          existing.specOwner = 'shared';
+          existing.dualSlot = dsc.slot;
+          existing.dualT05TargetId = dsc.t05_target_id;
+          existing.dualT05TargetNameCn = dsc.t05_target_name_cn;
+        } else {
+          map.set(dsc.t0_id, { ...dsc, specOwner: 'dual' });
+        }
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => {
+      const rank = (o: SpecOwner) => (o === 'shared' ? 0 : o === 'primary' ? 1 : 2);
+      return rank(a.specOwner) - rank(b.specOwner) || a.t0_id - b.t0_id;
+    });
+  }, [route, dualRoute]);
+
+  const mergedExcluded = useMemo(() => {
+    if (!route) return [];
+    return Array.from(
+      new Set([
+        ...route.excluded_non_dungeon_items,
+        ...(dualRoute?.excluded_non_dungeon_items || []),
+      ])
+    );
+  }, [route, dualRoute]);
+
+  const mergedUnverified = useMemo(() => {
+    if (!route) return [];
+    return Array.from(new Set([...route.unverified, ...(dualRoute?.unverified || [])]));
+  }, [route, dualRoute]);
+
+  const summary = useMemo(() => {
+    const activeStops = mergedStops.filter((st) => showEarlyException || !st.is_early_exception);
+    const seenTargets = new Set<string>();
+    const seenShared = new Set<string>();
+    const seenDualOnly = new Set<string>();
+    let done = 0;
+
+    for (const st of activeStops) {
+      for (const it of st.items) {
+        const idKey = `${it.route_kind === 't0' ? 't0' : 'drop'}_${it.item_id}`;
+        if (it.specOwner === 'shared') seenShared.add(idKey);
+        if (it.specOwner === 'dual') seenDualOnly.add(idKey);
+
+        const isMainOrT0 =
+          it.route_kind === 't0' || it.bis_rank === 'main' || it.dualBisRank === 'main';
+        if (!isMainOrT0) continue;
+        if (seenTargets.has(idKey)) continue;
+        seenTargets.add(idKey);
+        if (isMergedItemDone(it).done) done += 1;
+      }
+    }
+
     return {
-      stops: route.stops.length,
-      targets: seenKeys.size,
+      stops: activeStops.length,
+      targets: seenTargets.size,
       done,
-      shortcuts: route.boe_t0_shortcuts.length,
+      shortcuts: mergedShortcuts.length,
+      sharedCount: seenShared.size,
+      dualOnlyCount: seenDualOnly.size,
     };
-  }, [route, obtainedSet]);
+  }, [mergedStops, mergedShortcuts, showEarlyException, obtainedSet]);
 
   const visibleStops = useMemo(() => {
-    if (!route) return [];
-    const sorted = [...route.stops].sort((a, b) => a.order - b.order);
-    return sorted
+    return mergedStops
       .filter((st) => showEarlyException || !st.is_early_exception)
       .map((st) => {
-        const items = [...st.items]
-          .sort((a, b) => itemSortWeight(a) - itemSortWeight(b))
-          .filter((it) => {
-            if (kindFilter !== 'all' && it.route_kind !== kindFilter) return false;
-            if (onlyMainAndT0 && it.route_kind !== 't0' && it.bis_rank !== 'main') return false;
-            if (hideObtained && isRouteItemDone(it).done) return false;
-            return true;
-          });
+        const items = st.items.filter((it) => {
+          if (kindFilter !== 'all' && it.route_kind !== kindFilter) return false;
+          if (
+            onlyMainAndT0 &&
+            it.route_kind !== 't0' &&
+            it.bis_rank !== 'main' &&
+            it.dualBisRank !== 'main'
+          ) {
+            return false;
+          }
+          if (ownerFilter !== 'all' && it.specOwner !== ownerFilter) return false;
+          if (hideObtained && isMergedItemDone(it).done) return false;
+          return true;
+        });
         return { ...st, visibleItems: items };
       })
       .filter((st) => st.visibleItems.length > 0);
-  }, [route, showEarlyException, kindFilter, onlyMainAndT0, hideObtained, obtainedSet]);
+  }, [mergedStops, showEarlyException, kindFilter, onlyMainAndT0, ownerFilter, hideObtained, obtainedSet]);
 
   const allCollapsed =
     visibleStops.length > 0 && visibleStops.every((s) => Boolean(collapsedStops[s.dungeon_id]));
@@ -223,11 +440,33 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
       <div className="panel">
         <div className="panel-title">
           <span className="panel-title-bar">
-            {activeClass.name_cn} · {activeSpec.spec_cn} — 60 前副本收装路线（{faction === 'horde' ? '部落' : '联盟'}）
+            {activeClass.name_cn} · {activeSpec.spec_cn}
+            {isDualMerged && dualShortName ? ` + ${dualShortName}（双专精合刷）` : ''}
+            {' '}— 60 前副本收装路线（{faction === 'horde' ? '部落' : '联盟'}）
           </span>
-          <button type="button" className="btn btn-sm" onClick={toggleAllStops}>
-            {allCollapsed ? '全部展开' : '全部折叠'}
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            {dualSpec && (
+              <div className="seg-group" role="group" aria-label="双专精路线合并开关">
+                <button
+                  type="button"
+                  className={`seg-btn ${mergeDual ? 'active' : ''}`}
+                  onClick={() => setMergeDual(true)}
+                >
+                  双专精合刷
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${!mergeDual ? 'active' : ''}`}
+                  onClick={() => setMergeDual(false)}
+                >
+                  仅当前专精
+                </button>
+              </div>
+            )}
+            <button type="button" className="btn btn-sm" onClick={toggleAllStops}>
+              {allCollapsed ? '全部展开' : '全部折叠'}
+            </button>
+          </div>
         </div>
 
         <div className="hero-quick-stats" style={{ marginBottom: 12 }}>
@@ -236,14 +475,27 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
             <div className="mini-stat-val">{summary.stops} 本</div>
           </div>
           <div className="mini-stat-box">
-            <div className="mini-stat-label">主选 + T0 前置进度</div>
+            <div className="mini-stat-label">
+              {isDualMerged ? '主+副 主选与T0进度' : '主选 + T0 前置进度'}
+            </div>
             <div className="mini-stat-val gold">
               {summary.done} / {summary.targets}
             </div>
           </div>
           <div className="mini-stat-box">
-            <div className="mini-stat-label">可拍卖直购 T0</div>
-            <div className="mini-stat-val">{summary.shortcuts} 件</div>
+            {isDualMerged ? (
+              <>
+                <div className="mini-stat-label">双专精兼顾</div>
+                <div className="mini-stat-val" style={{ fontSize: 14, color: '#7dd3fc' }}>
+                  共用 {summary.sharedCount} · 顺路 +{summary.dualOnlyCount}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mini-stat-label">可拍卖直购 T0</div>
+                <div className="mini-stat-val">{summary.shortcuts} 件</div>
+              </>
+            )}
           </div>
         </div>
 
@@ -259,6 +511,29 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                 {k === 'all' ? '全部类型' : ROUTE_KIND_LABEL[k]}
               </button>
             ))}
+
+            {isDualMerged && (
+              <>
+                <button
+                  type="button"
+                  className={`filter-chip ${ownerFilter === 'shared' ? 'active' : ''}`}
+                  onClick={() =>
+                    setOwnerFilter((cur) => (cur === 'shared' ? 'all' : 'shared'))
+                  }
+                >
+                  双专精共用 ({summary.sharedCount})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-chip ${ownerFilter === 'dual' ? 'active' : ''}`}
+                  onClick={() =>
+                    setOwnerFilter((cur) => (cur === 'dual' ? 'all' : 'dual'))
+                  }
+                >
+                  副专精需求 ({summary.dualOnlyCount})
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -284,6 +559,12 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
               {showEarlyException ? '显示前置例外（玛拉顿）' : '已折叠前置例外（玛拉顿）'}
             </button>
           </div>
+
+          {!dualSpec && activeClass.spec_ids.length > 1 && (
+            <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+              提示：在顶部「双专精对比」选择第二专精，可将该专精顺路掉落合并进同一副本清单（标出「副专精需求」）。
+            </div>
+          )}
         </div>
       </div>
 
@@ -297,7 +578,9 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
             const meta = metaById.get(stop.dungeon_id);
             const isCollapsed = Boolean(collapsedStops[stop.dungeon_id]);
             const prereqOpen = Boolean(openPrereqs[stop.dungeon_id]);
-            const doneCount = stop.visibleItems.filter((it) => isRouteItemDone(it).done).length;
+            const doneCount = stop.visibleItems.filter((it) => isMergedItemDone(it).done).length;
+            const dualOnlyInStop = stop.visibleItems.filter((it) => it.specOwner === 'dual').length;
+            const primaryOrSharedInStop = stop.visibleItems.length - dualOnlyInStop;
 
             return (
               <section key={stop.dungeon_id} className="panel route-stop-card">
@@ -336,6 +619,13 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                         )}
                         {meta && (
                           <span className="tag tag-pix">{meta.party_size}人本</span>
+                        )}
+                        {isDualMerged && dualOnlyInStop > 0 && (
+                          <span className="tag tag-dual-need">
+                            {primaryOrSharedInStop === 0
+                              ? `副专精站点 · ${dualShortName}`
+                              : `+${dualOnlyInStop} 件副专精顺路`}
+                          </span>
                         )}
                       </div>
                       {meta && (
@@ -409,16 +699,20 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                     <div className="route-items-list">
                       {stop.visibleItems.map((it) => {
                         const rec = itemsDb[String(it.item_id)];
-                        const { t0Done, t05Done, done } = isRouteItemDone(it);
-                        const toggleSlot = it.route_kind === 't0' ? `t0_${it.slot}` : it.slot;
-                        const toggleId =
-                          it.route_kind === 't0' ? it.item_id : it.obtained_sync_item_id;
+                        const { t0Done, t05Done, done } = isMergedItemDone(it);
+                        const toggleTarget = getToggleTarget(it);
                         const checked = it.route_kind === 't0' ? t0Done : done;
+
+                        const showDistinctDualTarget =
+                          it.route_kind === 't0' &&
+                          it.specOwner === 'shared' &&
+                          it.dualT05TargetNameCn &&
+                          it.dualT05TargetNameCn !== it.t05_target_name_cn;
 
                         return (
                           <div
                             key={`${stop.dungeon_id}-${it.route_kind}-${it.slot}-${it.item_id}`}
-                            className={`route-item-row ${done ? 'is-done' : ''}`}
+                            className={`route-item-row ${done ? 'is-done' : ''} ${it.specOwner === 'dual' ? 'is-dual-only' : ''}`}
                           >
                             <div className="route-item-main">
                               {rec && (
@@ -443,10 +737,20 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                                   </button>
                                   <span className="route-item-en">{it.name_en}</span>
                                   <span className="tag tag-vendor">{it.slot_cn}</span>
+                                  {it.specOwner === 'shared' && (
+                                    <span className="tag tag-dual">双专精共用</span>
+                                  )}
+                                  {it.specOwner === 'dual' && (
+                                    <span className="tag tag-dual-need">
+                                      副专精需求 · {dualShortName}
+                                    </span>
+                                  )}
                                   <span className={`tag ${ROUTE_KIND_CLASS[it.route_kind]}`}>
                                     {ROUTE_KIND_LABEL[it.route_kind]}
                                     {it.route_kind === 't0' && it.t05_target_name_cn
-                                      ? ` → ${it.t05_target_name_cn}`
+                                      ? showDistinctDualTarget
+                                        ? ` → ${it.t05_target_name_cn} / ${it.dualT05TargetNameCn}`
+                                        : ` → ${it.t05_target_name_cn}`
                                       : ''}
                                   </span>
                                   {it.route_kind !== 't0' && (
@@ -454,6 +758,15 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                                       className={`rank-label ${it.bis_rank === 'main' ? 'is-main' : ''}`}
                                     >
                                       {it.bis_rank === 'main' ? '★ 主选' : rankLabelCn(it.bis_rank)}
+                                      {it.specOwner === 'shared' && it.dualBisRank && (
+                                        <span style={{ fontWeight: 500, color: '#7eeeb0' }}>
+                                          （{dualShortName}：
+                                          {it.dualBisRank === 'main'
+                                            ? '主选'
+                                            : rankLabelCn(it.dualBisRank)}
+                                          ）
+                                        </span>
+                                      )}
                                     </span>
                                   )}
                                   {it.is_dungeon_quest && (
@@ -488,7 +801,7 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                               <button
                                 type="button"
                                 className={`choice-check-btn ${checked ? 'is-checked' : ''}`}
-                                onClick={() => onToggleObtained(toggleSlot, toggleId)}
+                                onClick={() => onToggleObtained(toggleTarget.slot, toggleTarget.id)}
                               >
                                 <span className="check-box">{checked ? '✓' : ''}</span>
                                 <span>
@@ -496,9 +809,7 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                                     ? checked
                                       ? 'T0 已拿'
                                       : 'T0 已拿到'
-                                    : checked
-                                      ? '已拿到'
-                                      : '已拿到'}
+                                    : '已拿到'}
                                 </span>
                               </button>
                             </div>
@@ -515,7 +826,7 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
       )}
 
       {/* Independent BoE T0 Shortcuts */}
-      {route.boe_t0_shortcuts.length > 0 && (
+      {mergedShortcuts.length > 0 && (
         <div className="panel">
           <div className="panel-title" style={{ marginBottom: showBoeShortcuts ? 12 : 0 }}>
             <button
@@ -524,7 +835,7 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
               onClick={() => setShowBoeShortcuts((v) => !v)}
             >
               <span className="panel-title-bar">
-                可拍卖行直购的 T0 装绑前置（不进主路线 · {route.boe_t0_shortcuts.length} 件）
+                可拍卖行直购的 T0 装绑前置（不进主路线 · {mergedShortcuts.length} 件）
               </span>
               <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
                 {showBoeShortcuts ? '▾ 收起' : '▸ 展开'}
@@ -537,19 +848,31 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
 
           {showBoeShortcuts && (
             <div className="route-shortcuts-grid">
-              {route.boe_t0_shortcuts.map((sc) => {
+              {mergedShortcuts.map((sc) => {
                 const t0Item = itemsDb[String(sc.t0_id)];
                 const t05Item = itemsDb[String(sc.t05_target_id)];
+                const dualT05Item = sc.dualT05TargetId
+                  ? itemsDb[String(sc.dualT05TargetId)]
+                  : undefined;
                 const snap = resolveBoePrice(sc.t0_id);
                 const priceText = snap
                   ? formatCopper(snap.min_buyout_copper)
                   : sc.price_text_cn && sc.price_text_cn !== '0'
                     ? sc.price_text_cn
                     : '暂无在售';
-                const t0Done = obtainedSet.has(obtainedKey(`t0_${sc.slot}`, sc.t0_id));
+                const t0Done =
+                  obtainedSet.has(obtainedKey(`t0_${sc.slot}`, sc.t0_id)) ||
+                  Boolean(sc.dualSlot && obtainedSet.has(obtainedKey(`t0_${sc.dualSlot}`, sc.t0_id)));
+                const showDualTarget =
+                  sc.specOwner === 'shared' &&
+                  sc.dualT05TargetNameCn &&
+                  sc.dualT05TargetNameCn !== sc.t05_target_name_cn;
 
                 return (
-                  <div key={`${sc.slot}-${sc.t0_id}`} className="route-shortcut-card">
+                  <div
+                    key={`${sc.slot}-${sc.t0_id}`}
+                    className={`route-shortcut-card ${sc.specOwner === 'dual' ? 'is-dual-only' : ''}`}
+                  >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                         {t0Item && (
@@ -561,8 +884,16 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                           />
                         )}
                         <div style={{ minWidth: 0 }}>
-                          <div className={`tt-name ${t0Item ? qualityClass(t0Item.quality) : 'q3'}`} style={{ fontSize: 13 }}>
-                            {sc.t0_name_cn}
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                            <span className={`tt-name ${t0Item ? qualityClass(t0Item.quality) : 'q3'}`} style={{ fontSize: 13 }}>
+                              {sc.t0_name_cn}
+                            </span>
+                            {sc.specOwner === 'shared' && (
+                              <span className="tag tag-dual">双专精共用</span>
+                            )}
+                            {sc.specOwner === 'dual' && (
+                              <span className="tag tag-dual-need">副专精需求</span>
+                            )}
                           </div>
                           <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
                             {sc.slot_cn} · 升级为{' '}
@@ -573,6 +904,18 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                             >
                               {sc.t05_target_name_cn}
                             </button>
+                            {showDualTarget && (
+                              <>
+                                {' / '}
+                                <button
+                                  type="button"
+                                  className="route-inline-link"
+                                  onClick={() => dualT05Item && setPreviewItem(dualT05Item)}
+                                >
+                                  {sc.dualT05TargetNameCn}
+                                </button>
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -605,7 +948,7 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
       )}
 
       {/* Excluded Non-Dungeon Items & Unverified Notes */}
-      {(route.excluded_non_dungeon_items.length > 0 || route.unverified.length > 0) && (
+      {(mergedExcluded.length > 0 || mergedUnverified.length > 0) && (
         <div className="panel">
           <button
             type="button"
@@ -617,27 +960,27 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
               未纳入 5 人本路线的野外/战场/箱子来源与未核验说明
             </span>
             <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-              {showExcluded ? '▾ 收起' : `▸ 展开（${route.excluded_non_dungeon_items.length} 条）`}
+              {showExcluded ? '▾ 收起' : `▸ 展开（${mergedExcluded.length} 条）`}
             </span>
           </button>
 
           {showExcluded && (
             <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10, fontSize: 12.5, color: 'var(--ink-secondary)' }}>
-              {route.excluded_non_dungeon_items.length > 0 && (
+              {mergedExcluded.length > 0 && (
                 <div>
                   <b style={{ color: 'var(--ink-primary)' }}>已排除的非 5 人副本来源：</b>
                   <ul style={{ margin: '6px 0 0', paddingLeft: 18, lineHeight: 1.7 }}>
-                    {route.excluded_non_dungeon_items.map((x, i) => (
+                    {mergedExcluded.map((x, i) => (
                       <li key={i}>{x}</li>
                     ))}
                   </ul>
                 </div>
               )}
-              {route.unverified.length > 0 && (
+              {mergedUnverified.length > 0 && (
                 <div>
                   <b style={{ color: 'var(--ink-primary)' }}>未核验说明：</b>
                   <ul style={{ margin: '6px 0 0', paddingLeft: 18, lineHeight: 1.7 }}>
-                    {route.unverified.map((x, i) => (
+                    {mergedUnverified.map((x, i) => (
                       <li key={i}>{x}</li>
                     ))}
                   </ul>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BisCatalog, Faction, ItemRecord, SpecData, SpecFactionData } from '../types';
 import { obtainedKey, qualityClass } from '../utils';
 
@@ -24,6 +24,9 @@ export const PurchasePlannerSection: React.FC<PurchasePlannerSectionProps> = ({
   onToggleObtained,
 }) => {
   const [mergeDual, setMergeDual] = useState(Boolean(secondarySpecId));
+  useEffect(() => {
+    if (secondarySpecId) setMergeDual(true);
+  }, [secondarySpecId]);
   const dualSpec = secondarySpecId ? catalog.specs[secondarySpecId] : undefined;
   const dualFac = dualSpec ? dualSpec.factions[faction] : undefined;
 
