@@ -131,6 +131,10 @@ export const TopNavigator: React.FC<TopNavigatorProps> = ({
                       src={user.photoURL}
                       alt=""
                       referrerPolicy="no-referrer"
+                      decoding="async"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
                     />
                   )}
                   <span style={{ maxWidth: 96, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

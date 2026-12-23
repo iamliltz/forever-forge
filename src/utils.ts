@@ -111,3 +111,24 @@ export function qualityClass(q: number): string {
   if (q === 2) return 'q2';
   return 'q1';
 }
+
+export const FALLBACK_ICON_DATA_URI =
+  "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='6' fill='%230e131c'/%3E%3Crect x='2' y='2' width='52' height='52' rx='5' fill='none' stroke='%23d9a84e' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M28 15l9 13-9 13-9-13z' fill='%23d9a84e' fill-opacity='0.28' stroke='%23f2ca78' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='28' r='3' fill='%23f2ca78'/%3E%3C/svg%3E";
+
+const ICON_FILE_RE = /\/([a-z0-9_-]+\.(?:jpg|jpeg|png|webp))(?:\?.*)?$/i;
+
+export function resolveIconUrl(url?: string): string {
+  if (!url) return FALLBACK_ICON_DATA_URI;
+  if (url.startsWith('/icons/') || url.startsWith('data:')) return url;
+  const match = url.match(ICON_FILE_RE);
+  if (match) return `/icons/${match[1].toLowerCase()}`;
+  return url;
+}
+
+export function handleIconError(e: { currentTarget: HTMLImageElement }): void {
+  const img = e.currentTarget;
+  img.onerror = null;
+  if (img.src !== FALLBACK_ICON_DATA_URI) {
+    img.src = FALLBACK_ICON_DATA_URI;
+  }
+}

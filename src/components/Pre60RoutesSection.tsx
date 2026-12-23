@@ -18,11 +18,13 @@ import {
 } from '../types';
 import {
   formatCopper,
+  handleIconError,
   makeMarketKey,
   marketLabelCn,
   obtainedKey,
   qualityClass,
   rankLabelCn,
+  resolveIconUrl,
 } from '../utils';
 import { ItemTooltipCard } from './ItemTooltipCard';
 
@@ -722,7 +724,15 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                                   onClick={() => setPreviewItem(rec)}
                                   title="点击查看完整属性"
                                 >
-                                  <img src={rec.icon} alt={it.name_cn} loading="lazy" />
+                                  <img
+                                    src={resolveIconUrl(rec.icon)}
+                                    alt=""
+                                    width={38}
+                                    height={38}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={handleIconError}
+                                  />
                                 </button>
                               )}
 
@@ -877,8 +887,13 @@ export const Pre60RoutesSection: React.FC<Pre60RoutesSectionProps> = ({
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                         {t0Item && (
                           <img
-                            src={t0Item.icon}
+                            src={resolveIconUrl(t0Item.icon)}
                             alt=""
+                            width={32}
+                            height={32}
+                            loading="lazy"
+                            decoding="async"
+                            onError={handleIconError}
                             style={{ width: 32, height: 32, borderRadius: 5, cursor: 'pointer', flexShrink: 0 }}
                             onClick={() => setPreviewItem(t0Item)}
                           />

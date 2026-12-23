@@ -1,6 +1,6 @@
 import React from 'react';
 import { ItemRecord, SlotRow } from '../types';
-import { obtainedKey, qualityClass, slotShortTag } from '../utils';
+import { handleIconError, obtainedKey, qualityClass, resolveIconUrl, slotShortTag } from '../utils';
 
 interface PaperDollStripProps {
   slots: SlotRow[];
@@ -31,6 +31,9 @@ export const PaperDollStrip: React.FC<PaperDollStripProps> = ({
           const item = main ? itemsDb[String(main.item_id)] : undefined;
           const isDone = main ? obtainedSet.has(obtainedKey(sr.slot, main.item_id)) : false;
           const isShared = main ? sharedDualIds.has(main.item_id) : false;
+          const slotLabel = item
+            ? `${sr.slot_cn}：${item.name_cn} (${main.source_tag_cn})`
+            : sr.slot_cn;
 
           return (
             <button
@@ -38,14 +41,20 @@ export const PaperDollStrip: React.FC<PaperDollStripProps> = ({
               type="button"
               className={`doll-slot-btn ${isDone ? 'is-done' : ''}`}
               onClick={() => onJumpToSlot(sr.slot)}
-              title={
-                item
-                  ? `${sr.slot_cn}：${item.name_cn} (${main.source_tag_cn})`
-                  : sr.slot_cn
-              }
+              title={slotLabel}
+              aria-label={slotLabel}
             >
               <div className={`doll-icon-box ${item ? qualityClass(item.quality) : 'q1'}`}>
-                {item && <img src={item.icon} alt={item.name_cn} loading="lazy" />}
+                {item && (
+                  <img
+                    src={resolveIconUrl(item.icon)}
+                    alt=""
+                    width={38}
+                    height={38}
+                    decoding="async"
+                    onError={handleIconError}
+                  />
+                )}
                 {main && (
                   <span className="doll-src-badge">
                     {slotShortTag(main.source_type)}

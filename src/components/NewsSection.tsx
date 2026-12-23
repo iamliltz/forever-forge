@@ -6,7 +6,7 @@ import {
   NewsCategory,
   NewsPayload,
 } from '../types';
-import { qualityClass } from '../utils';
+import { handleIconError, qualityClass, resolveIconUrl } from '../utils';
 import { ItemTooltipCard } from './ItemTooltipCard';
 
 interface NewsSectionProps {
@@ -240,7 +240,15 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
                               onClick={() => setPreviewItem(rec)}
                               title={`点击查看「${rec.name_cn}」完整属性`}
                             >
-                              <img src={rec.icon} alt="" />
+                              <img
+                                src={resolveIconUrl(rec.icon)}
+                                alt=""
+                                width={18}
+                                height={18}
+                                loading="lazy"
+                                decoding="async"
+                                onError={handleIconError}
+                              />
                               <span>{rec.name_cn}</span>
                             </button>
                           );

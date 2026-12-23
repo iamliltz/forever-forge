@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
 import { ItemRecord } from '../types';
-import { qualityClass } from '../utils';
+import { handleIconError, qualityClass, resolveIconUrl } from '../utils';
 
 interface ItemTooltipCardProps {
   item: ItemRecord;
   defaultExpandSet?: boolean;
 }
-
-const FALLBACK_ICON =
-  'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg';
 
 export const ItemTooltipCard: React.FC<ItemTooltipCardProps> = ({
   item,
@@ -23,13 +20,13 @@ export const ItemTooltipCard: React.FC<ItemTooltipCardProps> = ({
         <div className={`tt-icon-wrap ${qCls}`}>
           <img
             className="tt-icon"
-            src={item.icon || FALLBACK_ICON}
-            alt={item.name_cn}
+            src={resolveIconUrl(item.icon)}
+            alt=""
+            width={44}
+            height={44}
             loading="lazy"
-            onError={(e) => {
-              const img = e.currentTarget;
-              if (img.src !== FALLBACK_ICON) img.src = FALLBACK_ICON;
-            }}
+            decoding="async"
+            onError={handleIconError}
           />
         </div>
         <div className="tt-title-block">

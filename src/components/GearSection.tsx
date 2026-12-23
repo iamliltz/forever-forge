@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Faction, ItemRecord, SlotRow } from '../types';
 import {
+  handleIconError,
   obtainedKey,
   qualityClass,
   rankLabelCn,
+  resolveIconUrl,
   sourceTagClass,
 } from '../utils';
 import { ItemTooltipCard } from './ItemTooltipCard';
@@ -183,8 +185,13 @@ export const GearSection: React.FC<GearSectionProps> = ({
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <img
-                            src={item.icon}
+                            src={resolveIconUrl(item.icon)}
                             alt=""
+                            width={28}
+                            height={28}
+                            loading="lazy"
+                            decoding="async"
+                            onError={handleIconError}
                             style={{ width: 28, height: 28, borderRadius: 4, flexShrink: 0 }}
                           />
                           <div>
@@ -365,9 +372,13 @@ export const GearSection: React.FC<GearSectionProps> = ({
                               <div className="t0-origin-head">
                                 <img
                                   className="t0-mini-icon"
-                                  src={item.t0_origin.t0_icon}
-                                  alt={item.t0_origin.t0_name_cn}
+                                  src={resolveIconUrl(item.t0_origin.t0_icon)}
+                                  alt=""
+                                  width={26}
+                                  height={26}
                                   loading="lazy"
+                                  decoding="async"
+                                  onError={handleIconError}
                                 />
                                 <div style={{ minWidth: 0 }}>
                                   <div className="t0-origin-title">

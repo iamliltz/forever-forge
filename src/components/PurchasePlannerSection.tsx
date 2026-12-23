@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BisCatalog, Faction, ItemRecord, SpecData, SpecFactionData } from '../types';
-import { obtainedKey, qualityClass } from '../utils';
+import { handleIconError, obtainedKey, qualityClass, resolveIconUrl } from '../utils';
 
 interface PurchasePlannerSectionProps {
   catalog: BisCatalog;
@@ -183,7 +183,16 @@ export const PurchasePlannerSection: React.FC<PurchasePlannerSectionProps> = ({
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           {item && (
-                            <img src={item.icon} alt="" style={{ width: 26, height: 26, borderRadius: 4 }} />
+                            <img
+                              src={resolveIconUrl(item.icon)}
+                              alt=""
+                              width={26}
+                              height={26}
+                              loading="lazy"
+                              decoding="async"
+                              onError={handleIconError}
+                              style={{ width: 26, height: 26, borderRadius: 4 }}
+                            />
                           )}
                           <div>
                             <div className={`tt-name ${item ? qualityClass(item.quality) : 'q3'}`} style={{ fontSize: 13 }}>

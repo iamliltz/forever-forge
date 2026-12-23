@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ClassInfo, Faction, ItemRecord } from '../types';
-import { obtainedKey, qualityClass } from '../utils';
+import { handleIconError, obtainedKey, qualityClass, resolveIconUrl } from '../utils';
 import { ItemTooltipCard } from './ItemTooltipCard';
 
 interface T05UpgradeSectionProps {
@@ -133,8 +133,13 @@ export const T05UpgradeSection: React.FC<T05UpgradeSectionProps> = ({
                     onKeyDown={(e) => e.key === 'Enter' && setPreviewItem(t0)}
                   >
                     <img
-                      src={t0.icon}
-                      alt={t0.name_cn}
+                      src={resolveIconUrl(t0.icon)}
+                      alt=""
+                      width={38}
+                      height={38}
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleIconError}
                       style={{ border: '1.5px solid rgba(44,150,255,0.75)' }}
                     />
                     <div style={{ minWidth: 0 }}>
@@ -162,8 +167,13 @@ export const T05UpgradeSection: React.FC<T05UpgradeSectionProps> = ({
                     onKeyDown={(e) => e.key === 'Enter' && setPreviewItem(t05)}
                   >
                     <img
-                      src={t05.icon}
-                      alt={t05.name_cn}
+                      src={resolveIconUrl(t05.icon)}
+                      alt=""
+                      width={38}
+                      height={38}
+                      loading="lazy"
+                      decoding="async"
+                      onError={handleIconError}
                       style={{
                         border:
                           t05.quality >= 4

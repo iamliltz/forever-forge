@@ -165,6 +165,11 @@ app.get('/api/content/news', async (_req, res) => {
   }
 });
 
+const ICON_FILENAME_RE = /^[a-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i;
+const ICON_PROXY_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const MAX_DYNAMIC_ICONS = 200;
+const dynamicIconCache = new Map();
+
 const distDir = path.join(__dirname, 'dist');
 app.use(
   express.static(distDir, {
@@ -173,10 +178,64 @@ app.use(
     setHeaders: (res, filePath) => {
       if (filePath.endsWith('.html')) {
         res.setHeader('Cache-Control', 'no-cache');
+      } else if (
+        filePath.includes(`${path.sep}assets${path.sep}`) ||
+        filePath.includes(`${path.sep}icons${path.sep}`)
+      ) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
       }
     },
   })
 );
+
+// Dynamic proxy fallback for future unbundled icons (never falls through to SPA HTML)
+app.get('/icons/:filename', async (req, res) => {
+  const filename = String(req.params.filename || '').toLowerCase();
+  if (!ICON_FILENAME_RE.test(filename)) {
+    res.status(400).end();
+    return;
+  }
+
+  const now = Date.now();
+  const cached = dynamicIconCache.get(filename);
+  if (cached && now < cached.expiresAtMs) {
+    res.setHeader('Content-Type', cached.contentType);
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.send(cached.buffer);
+    return;
+  }
+
+  try {
+    const upstream = await fetch(
+      `https://wow.zamimg.com/images/wow/icons/large/${filename}`,
+      { signal: AbortSignal.timeout(4000) }
+    );
+    if (!upstream.ok) {
+      res.status(404).end();
+      return;
+    }
+    const contentType = upstream.headers.get('content-type') || 'image/jpeg';
+    const buffer = Buffer.from(await upstream.arrayBuffer());
+    if (buffer.length <= 100) {
+      res.status(404).end();
+      return;
+    }
+    if (dynamicIconCache.size >= MAX_DYNAMIC_ICONS) {
+      const oldestKey = dynamicIconCache.keys().next().value;
+      if (oldestKey) dynamicIconCache.delete(oldestKey);
+    }
+    dynamicIconCache.set(filename, {
+      buffer,
+      contentType,
+      expiresAtMs: now + ICON_PROXY_CACHE_TTL_MS,
+    });
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.send(buffer);
+  } catch {
+    res.status(404).end();
+  }
+});
 
 // Express 5 catch-all route for SPA fallback
 app.get('/{*splat}', (_req, res) => {
