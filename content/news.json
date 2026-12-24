@@ -1,8 +1,57 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-23T17:00:00+08:00",
+  "updated_at_utc8": "2026-12-24T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2026-12-24-cn-mage-fire-arcane-buff",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-24T08:00:00+08:00",
+      "title": "国服 12 月 24 日维护：火焰与奥术法师 7 个技能伤害提高",
+      "summary": "国服 12 月 24 日 5:00–8:00 例行维护上线法师调整：炎爆术直接伤害 +11%、火焰冲击 +9%、火球术直接伤害 +13%、灼烧 +12%，奥术飞弹 +13%、奥术冲击 +14%、奥术愤怒 +19%；持续伤害部分不变，冰霜本轮未调整。官方表示 1 月还会有进一步职业调整。",
+      "gear_impact": "不改变装备口径，但火法与奥法单位法伤收益随基础伤害同步提高，团队中法师席位价值上升；冰法配装与优先级不变。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "mage"
+      ],
+      "source_url": "https://wow.blizzard.cn/news/2457893/index.html",
+      "source_date": "2026-12-24",
+      "retrieved_at_utc8": "2026-12-24",
+      "pinned": true
+    },
+    {
+      "id": "2026-12-24-pet-slaying-ap-inherit",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-24T08:00:00+08:00",
+      "title": "猎人与术士宠物开始继承对特定生物类型的攻强加成",
+      "summary": "12 月 23 日的游戏数据热修为宠物属性继承新增 8 种生物类型：主人身上对野兽、恶魔、亡灵等目标的攻击强度（术士恶魔还包括法伤）加成现在会传给宠物，例如银色黎明徽章类饰品与屠戮药水。暴雪尚未在热修列表中列出，具体数值也未公布实测。",
+      "gear_impact": "猎人、术士在亡灵/恶魔为主的首领战中，对特定种族加攻强的饰品与套装收益略有上升；数值未经实测，暂不调整主表 EP。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "hunter",
+        "warlock"
+      ],
+      "source_url": "https://warcraftmaps.com/patch-notes",
+      "source_date": "2026-12-23",
+      "retrieved_at_utc8": "2026-12-24",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-22-rogue-dmt-solo-farm-nerf",
+      "category": "hotfix",
+      "published_at_utc8": "2026-12-23T09:00:00+08:00",
+      "title": "盗贼单刷厄运之槌北区贡品刷金路线被热修",
+      "summary": "继克罗多克要塞与塑造者之台的法师单刷路线后，盗贼单刷厄运之槌北区贡品（DMT）的刷金方式也被热修削弱。",
+      "gear_impact": "不影响正常 5 人队伍的厄运北区贡品掉落；依赖单刷赚金的盗贼需调整收入来源。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "rogue"
+      ],
+      "source_url": "https://seramate.com/forever/news/2026/12/22/rogue-dmt-solo-farm-nerfed-76e7910a",
+      "source_date": "2026-12-22",
+      "retrieved_at_utc8": "2026-12-24",
+      "pinned": false
+    },
     {
       "id": "2026-12-23-chili-oil-sp-nerf",
       "category": "hotfix",
