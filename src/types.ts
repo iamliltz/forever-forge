@@ -2,7 +2,11 @@ export type Faction = 'horde' | 'alliance';
 export type Ruleset = 'pvp' | 'pve';
 export type Region = 'cn' | 'us' | 'eu';
 export type MarketKey = 'cn_pvp_horde' | 'cn_pvp_alliance' | 'cn_pve_horde' | 'cn_pve_alliance';
-export type AppTab = 'gear' | 'routes' | 't05' | 'stats' | 'planner' | 'boe' | 'news';
+export type ModuleId = 'preraid' | 'p1';
+export type PreRaidTab = 'gear' | 'routes' | 't05' | 'stats' | 'planner' | 'boe';
+export type P1Tab = 'gear' | 'diff' | 'raids' | 'loot' | 't1' | 'consumables';
+export type P1RaidsSubTab = 'overview' | 'onyxia' | 'watchers' | 'weapons';
+export type AppTab = PreRaidTab | 'news';
 
 export interface T0Origin {
   t0_id: number;
@@ -80,6 +84,7 @@ export interface ItemRecord {
   req_level_category?: string;
   req_level_status?: string;
   req_level_note?: string;
+  cn_untranslated?: boolean;
 }
 
 export interface GearChoice {
@@ -410,4 +415,319 @@ export interface Pre60DungeonRoutesFile {
   coverage: Record<string, unknown>;
   route_kind_legend: Record<string, string>;
   routes: Record<string, Record<Faction, SpecFactionRoute>>;
+}
+
+/* === P1 Raids Module Types === */
+
+export type P1Comparison = 'upgrade' | 'keep' | 'replace';
+
+export interface P1GearChoice {
+  rank: 'main' | 'alt1' | 'alt2' | 'alt3' | string;
+  item_id: number;
+  source_type: 'raid' | 'quest' | 'craft' | 'dungeon' | 'vendor' | 'other' | string;
+  source_tag_cn: string;
+  raid_id: string | null;
+  boss_en: string;
+  boss_cn: string;
+  source_text_cn: string;
+  ep: number;
+  ep_diff: number;
+  is_boe: boolean;
+  reuse_preraid: boolean;
+  note: string;
+}
+
+export interface P1SlotRow {
+  slot: string;
+  slot_cn: string;
+  enchant: string;
+  preraid_main_item_id: number | null;
+  preraid_comparison: P1Comparison;
+  choices: P1GearChoice[];
+}
+
+export interface P1DiffSummary {
+  total_slots: number;
+  upgrade_count: number;
+  keep_count: number;
+  replace_count: number;
+  raid_drops_count: number;
+}
+
+export interface P1BoeEntry {
+  item_id: number;
+  slot: string;
+  slot_cn: string;
+  bind: string;
+  reason: string;
+  source_text_cn: string;
+  price_text_cn: string;
+}
+
+export interface P1SpecFactionData {
+  slots: P1SlotRow[];
+  preraid_diff_summary: P1DiffSummary;
+  boe_list: P1BoeEntry[];
+}
+
+export interface P1SourceRef {
+  name: string;
+  url: string;
+  page_date?: string;
+  date?: string;
+  retrieved_at_utc8?: string;
+}
+
+export interface P1SpecData {
+  id: string;
+  class_id: string;
+  class_cn: string;
+  spec_cn: string;
+  role: 'dps' | 'tank' | 'healer';
+  role_cn: string;
+  factions: Record<Faction, P1SpecFactionData>;
+  sources: P1SourceRef[];
+}
+
+export interface P1BisCatalog {
+  schema_version: string;
+  phase: string;
+  generated_at_utc8: string;
+  estimate_notice_cn: string;
+  data_sources: P1SourceRef[];
+  specs: Record<string, P1SpecData>;
+}
+
+export interface P1RaidEntrance {
+  zone_cn: string;
+  coords: string;
+  note_cn: string;
+}
+
+export interface P1BossLootEntry {
+  item_id: number;
+  name_cn: string;
+  name_en: string;
+  ilvl: number;
+  quality: number;
+  slot_left: string;
+  type_right: string;
+  bis_main_specs: string[];
+  bis_alt_specs: string[];
+}
+
+export interface P1BossInfo {
+  id: string;
+  order: number;
+  name_cn: string;
+  name_en: string;
+  section_cn: string;
+  is_hidden: boolean;
+  drops_t1_token_slot: string | null;
+  key_drop_cn: string;
+  loot: P1BossLootEntry[];
+}
+
+export interface P1RaidInfo {
+  id: 'barrow_deeps' | 'hyjal_summit' | 'onyxias_lair' | string;
+  name_cn: string;
+  name_en: string;
+  size: number;
+  level: number;
+  boss_count_cn: string;
+  attunement_required: boolean;
+  attunement_summary_cn: string;
+  recommended_comp_cn: string;
+  reputation_cn: string;
+  legacy_achievement_cn: string;
+  entrances: P1RaidEntrance[];
+  bosses: P1BossInfo[];
+  other_loot: P1BossLootEntry[];
+}
+
+export interface P1BroochInfo {
+  item_id: number;
+  name_cn: string;
+  name_en: string;
+  raid_requirement_cn: string;
+  steps_cn: string[];
+  materials: Array<{
+    name_cn: string;
+    item_id?: number;
+    source_cn: string;
+  }>;
+}
+
+export interface P1SignetRingTier {
+  standing_cn: string;
+  standing_en: string;
+  cost_cn: string;
+  rings: Array<{
+    role_cn: string;
+    item_id: number;
+  }>;
+}
+
+export interface P1WatchersReputation {
+  faction_cn: string;
+  faction_en: string;
+  quartermaster_cn: string;
+  rep_tips_cn: string[];
+  owl_statuette_item_id: number;
+  upgrade_reagent_item_id: number;
+  exalted_mount_item_id: number;
+  brooch_of_the_wardens: P1BroochInfo;
+  signet_rings: P1SignetRingTier[];
+}
+
+export interface P1AttunementStep {
+  step: number;
+  quest_cn: string;
+  location_cn: string;
+  detail_cn: string;
+}
+
+export interface P1OnyxiaAttunement {
+  reward_item_id: number;
+  reward_name_cn: string;
+  rule_note_cn: string;
+  horde_steps: P1AttunementStep[];
+  alliance_steps: P1AttunementStep[];
+}
+
+export interface P1LegendaryWeaponChain {
+  id: string;
+  name_cn: string;
+  name_en: string;
+  item_id: number;
+  quality: number;
+  role_cn: string;
+  raid_id: string;
+  raid_cn: string;
+  steps_cn: string[];
+  related_item_ids: number[];
+}
+
+export interface P1RaidsOverviewFile {
+  schema_version: string;
+  generated_at_utc8: string;
+  reset_schedule: {
+    time_utc8: string;
+    opened_at_utc8: string;
+    note_cn: string;
+  };
+  world_buffs_rule: {
+    disabled_in_raids: boolean;
+    summary_cn: string;
+  };
+  raids: P1RaidInfo[];
+  unassigned_p1_loot: P1BossLootEntry[];
+  watchers_reputation: P1WatchersReputation;
+  onyxia_attunement: P1OnyxiaAttunement;
+  legendary_and_hidden_weapons: P1LegendaryWeaponChain[];
+  sources: P1SourceRef[];
+}
+
+export interface P1T1TokenGroup {
+  id: 'harbinger' | 'sentinel' | 'warden' | string;
+  name_cn: string;
+  name_en: string;
+  classes: string[];
+  classes_cn: string[];
+}
+
+export interface P1T1SlotToken {
+  slot: string;
+  slot_cn: string;
+  reward_ilvl: number;
+  raid_id: string;
+  raid_cn: string;
+  boss_cn: string;
+  quest_en: string;
+  quest_cn?: string;
+  dungeon_cn: string;
+  objective_cn: string;
+  token_ids: Record<string, number>;
+}
+
+export interface P1T1ClassSet {
+  set_en: string;
+  set_cn: string;
+  spec_ids: string[];
+  bonuses: Array<{
+    count: number;
+    text_cn: string;
+  }>;
+}
+
+export interface P1T1SetsFile {
+  schema_version: string;
+  generated_at_utc8: string;
+  turn_in_npc: {
+    name_cn: string;
+    name_en: string;
+    zone_cn: string;
+    coords: string;
+    note_cn: string;
+  };
+  token_groups: P1T1TokenGroup[];
+  slot_tokens: P1T1SlotToken[];
+  crafted_t1_route: {
+    reagent_item_id: number;
+    reagent_name_cn: string;
+    reagent_source_cn: string;
+    craftable_slots: string[];
+    craftable_slots_cn: string[];
+    non_craftable_slots_cn: string[];
+    professions_cn: string[];
+    recipe_source_cn: string;
+    equip_limit_cn: string;
+    essence_cost_cn: string;
+  };
+  class_sets: Array<{
+    class_id: string;
+    class_cn: string;
+    token_group: string;
+    sets: P1T1ClassSet[];
+  }>;
+  sources: P1SourceRef[];
+}
+
+export interface P1ConsumablesFile {
+  schema_version: string;
+  generated_at_utc8: string;
+  hotfix_notes_cn: string[];
+  stacking_rules: Array<{
+    category_cn: string;
+    limit_cn: string;
+    stacks_with_cn: string;
+    conflicts_cn: string;
+  }>;
+  natural_flasks: Array<{
+    item_id: number;
+    name_cn: string;
+    name_en: string;
+    base_effect_cn: string;
+    raid_bonus_cn: string;
+    active_zones_cn: string;
+    best_for_cn: string;
+  }>;
+  spec_recommendations: Record<
+    string,
+    {
+      spec_id: string;
+      spec_cn: string;
+      archetype: string;
+      flasks: Array<{
+        item_id: number;
+        name_cn: string;
+        note_cn: string;
+      }>;
+      elixirs: string[];
+      food: string[];
+      potions: string[];
+      weapon: string[];
+    }
+  >;
+  sources: P1SourceRef[];
 }

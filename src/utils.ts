@@ -1,4 +1,4 @@
-import { Faction, MarketKey, Ruleset } from './types';
+import { Faction, ItemRecord, MarketKey, Ruleset } from './types';
 
 export function makeMarketKey(ruleset: Ruleset, faction: Faction): MarketKey {
   return `cn_${ruleset}_${faction}` as MarketKey;
@@ -42,6 +42,8 @@ export function formatNowUtc8(): string {
 
 export function sourceTagClass(type: string): string {
   switch (type) {
+    case 'raid':
+      return 'tag tag-raid';
     case 'pix':
       return 'tag tag-pix';
     case 'dungeon':
@@ -64,11 +66,14 @@ export function rankLabelCn(rank: string): string {
   if (rank === 'main') return '主选';
   if (rank === 'alt1') return '备选 1';
   if (rank === 'alt2') return '备选 2';
+  if (rank === 'alt3') return '备选 3';
   return '备选';
 }
 
 export function slotShortTag(type: string): string {
   switch (type) {
+    case 'raid':
+      return '团';
     case 'pix':
       return '牌';
     case 'dungeon':
@@ -79,8 +84,14 @@ export function slotShortTag(type: string): string {
       return '奥';
     case 't05':
       return 'T';
+    case 'craft':
+      return '制';
+    case 'vendor':
+      return '商';
     case 'boe':
       return '拍';
+    case 'other':
+      return '前';
     default:
       return '·';
   }
@@ -94,6 +105,74 @@ export function roleBadgeCn(role: string): string {
 
 export function obtainedKey(slot: string, itemId: number): string {
   return `${slot}_${itemId}`;
+}
+
+export const VALID_OBTAINED_SLOTS = [
+  'head',
+  'neck',
+  'shoulder',
+  'back',
+  'chest',
+  'wrist',
+  'hands',
+  'waist',
+  'legs',
+  'feet',
+  'finger1',
+  'finger2',
+  'trinket1',
+  'trinket2',
+  'mainhand',
+  'offhand',
+  'ranged',
+  'relic',
+] as const;
+
+export function inferCanonicalSlotFromItem(item?: ItemRecord | null): string | null {
+  if (!item) return null;
+  const sl = (item.slot_left || '').trim();
+  const tr = (item.type_right || '').trim();
+  if (sl === '头部') return 'head';
+  if (sl === '颈部') return 'neck';
+  if (sl === '肩部') return 'shoulder';
+  if (sl === '背部' || sl === '披风') return 'back';
+  if (sl === '胸部' || sl === '长袍') return 'chest';
+  if (sl === '手腕') return 'wrist';
+  if (sl === '手' || sl === '手部') return 'hands';
+  if (sl === '腰部') return 'waist';
+  if (sl === '腿部') return 'legs';
+  if (sl === '脚' || sl === '脚部') return 'feet';
+  if (sl === '手指') return 'finger1';
+  if (sl === '饰品') return 'trinket1';
+  if (sl === '圣物' || tr === '圣契' || tr === '图腾' || tr === '神像' || tr === '偶像') return 'relic';
+  if (sl === '远程' || sl === '投掷' || tr === '弓' || tr === '枪械' || tr === '弩' || tr === '魔杖' || tr === '投掷武器') {
+    return 'ranged';
+  }
+  if (sl === '副手' || tr === '盾' || tr === '盾牌' || tr === '副手物品') return 'offhand';
+  if (sl === '双手' || sl === '主手' || sl === '单手') return 'mainhand';
+  return null;
+}
+
+export function resolveCanonicalSlotForItem(
+  itemId: number,
+  item: ItemRecord | undefined,
+  obtainedSet: Set<string>,
+  slotGroups: Array<Array<{ slot: string; choices: Array<{ item_id: number }> }>>
+): string | null {
+  // 1. Prefer any slot already checked off so toggling off deletes the exact Firestore doc
+  for (const s of VALID_OBTAINED_SLOTS) {
+    if (obtainedSet.has(obtainedKey(s, itemId))) return s;
+  }
+  // 2. Match exact slot inside provided spec slot groups (P1 primary -> Pre-Raid primary -> Dual specs)
+  for (const slots of slotGroups) {
+    for (const sr of slots) {
+      if (sr.choices.some((c) => c.item_id === itemId)) {
+        return sr.slot;
+      }
+    }
+  }
+  // 3. Fallback to canonical equipment slot from item metadata (returns null for tokens/mounts/consumables)
+  return inferCanonicalSlotFromItem(item);
 }
 
 export function isEmbeddedIframe(): boolean {

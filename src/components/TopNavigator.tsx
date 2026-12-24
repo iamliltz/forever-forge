@@ -1,13 +1,14 @@
 import React from 'react';
 import { User } from 'firebase/auth';
 import {
-  AppTab,
   BisCatalog,
   ClassInfo,
   Faction,
+  ModuleId,
   Ruleset,
   SpecData,
 } from '../types';
+import { MODULE_ORDER, MODULE_REGISTRY } from '../modules/registry';
 import { roleBadgeCn } from '../utils';
 
 interface TopNavigatorProps {
@@ -17,30 +18,25 @@ interface TopNavigatorProps {
   secondarySpecId: string;
   faction: Faction;
   ruleset: Ruleset;
-  activeTab: AppTab;
+  activeModule: ModuleId;
+  activeTab: string;
+  isNewsView: boolean;
+  hasPinnedHotfix: boolean;
   user: User | null;
   authBusy: boolean;
-  mainDoneCount: number;
-  mainTotalCount: number;
+  tabBadges: Record<string, string | number | undefined>;
   onSelectClass: (classId: string) => void;
   onSelectSpec: (specId: string) => void;
   onSelectDualSpec: (specId: string) => void;
   onSelectFaction: (faction: Faction) => void;
   onSelectRuleset: (ruleset: Ruleset) => void;
-  onSelectTab: (tab: AppTab) => void;
+  onSelectModule: (moduleId: ModuleId) => void;
+  onSelectTab: (tabId: string) => void;
+  onOpenNews: () => void;
+  onPrefetchModule: (moduleId: ModuleId) => void;
   onSignIn: () => void;
   onSignOut: () => void;
 }
-
-const TABS: { id: AppTab; label: string; mobLabel: string; icon: string }[] = [
-  { id: 'gear', label: '配装主表', mobLabel: '配装', icon: '⚔️' },
-  { id: 'routes', label: '60 前副本路线', mobLabel: '路线', icon: '🗺️' },
-  { id: 't05', label: 'T0 → T0.5 全景', mobLabel: 'T0.5', icon: '🛡️' },
-  { id: 'stats', label: '属性与命中核算', mobLabel: '命中', icon: '📊' },
-  { id: 'planner', label: '牌子与奥山花费', mobLabel: '牌子', icon: '🪙' },
-  { id: 'boe', label: '装绑与拍卖参考', mobLabel: '拍卖', icon: '⚖️' },
-  { id: 'news', label: '热修与资讯', mobLabel: '资讯', icon: '📰' },
-];
 
 export const TopNavigator: React.FC<TopNavigatorProps> = ({
   catalog,
@@ -49,23 +45,29 @@ export const TopNavigator: React.FC<TopNavigatorProps> = ({
   secondarySpecId,
   faction,
   ruleset,
+  activeModule,
   activeTab,
+  isNewsView,
+  hasPinnedHotfix,
   user,
   authBusy,
-  mainDoneCount,
-  mainTotalCount,
+  tabBadges,
   onSelectClass,
   onSelectSpec,
   onSelectDualSpec,
   onSelectFaction,
   onSelectRuleset,
+  onSelectModule,
   onSelectTab,
+  onOpenNews,
+  onPrefetchModule,
   onSignIn,
   onSignOut,
 }) => {
   const classSpecs = activeClass.spec_ids
     .map((id) => catalog.specs[id])
     .filter(Boolean);
+  const currentModule = MODULE_REGISTRY[activeModule];
 
   return (
     <>
@@ -77,8 +79,26 @@ export const TopNavigator: React.FC<TopNavigatorProps> = ({
                 W
               </div>
               <div className="brand-titles">
-                <h1>无限工坊 · 全职业团本前毕业配装</h1>
-                <p>魔兽世界：无限（WoW: Forever）60级 Pre-Raid BiS · 含 T0.5 原始蓝装出处与双专精规划</p>
+                <h1>无限工坊</h1>
+                <p>{currentModule.subtitleCn}</p>
+              </div>
+              {/* Compact stage toggle visible on mobile inside sticky header */}
+              <div className="mobile-header-stage-switch" role="group" aria-label="阶段切换">
+                {MODULE_ORDER.map((mid) => {
+                  const mod = MODULE_REGISTRY[mid];
+                  const active = !isNewsView && activeModule === mid;
+                  return (
+                    <button
+                      key={mid}
+                      type="button"
+                      className={`mhs-btn ${active ? 'active' : ''}`}
+                      onTouchStart={() => onPrefetchModule(mid)}
+                      onClick={() => onSelectModule(mid)}
+                    >
+                      {mod.shortLabelCn}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -122,6 +142,18 @@ export const TopNavigator: React.FC<TopNavigatorProps> = ({
               </div>
 
               <span className="region-chip">国服 CN</span>
+
+              <button
+                type="button"
+                id="btn-mobile-news"
+                className={`header-news-btn ${isNewsView ? 'active' : ''}`}
+                onClick={onOpenNews}
+                aria-label="热修与资讯"
+              >
+                <span aria-hidden="true">📰</span>
+                <span>资讯</span>
+                {hasPinnedHotfix && <span className="hotfix-dot" aria-hidden="true" />}
+              </button>
 
               {user ? (
                 <div className="auth-signed">
@@ -221,46 +253,90 @@ export const TopNavigator: React.FC<TopNavigatorProps> = ({
         </div>
       </header>
 
+      {/* Desktop unified two-level bar: Stage Switcher | Module Sub-Tabs | Global News */}
       <div className="container no-print">
-        <div className="desktop-tabs" role="tablist" aria-label="功能分页">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              id={`tab-${t.id}`}
-              aria-selected={activeTab === t.id}
-              className={`tab-btn ${activeTab === t.id ? 'active' : ''}`}
-              onClick={() => onSelectTab(t.id)}
-            >
-              <span>{t.label}</span>
-              {t.id === 'gear' && (
-                <span className="tab-badge">
-                  {mainDoneCount}/{mainTotalCount}
-                </span>
-              )}
-              {t.id === 't05' && (
-                <span className="tab-badge">8</span>
-              )}
-            </button>
-          ))}
+        <div className="desktop-nav-shell">
+          <div className="stage-switcher" role="tablist" aria-label="阶段模块切换">
+            {MODULE_ORDER.map((mid) => {
+              const mod = MODULE_REGISTRY[mid];
+              const isSelected = !isNewsView && activeModule === mid;
+              return (
+                <button
+                  key={mid}
+                  type="button"
+                  role="tab"
+                  id={`module-btn-${mid}`}
+                  aria-selected={isSelected}
+                  className={`stage-btn ${isSelected ? 'active' : ''}`}
+                  onMouseEnter={() => onPrefetchModule(mid)}
+                  onFocus={() => onPrefetchModule(mid)}
+                  onClick={() => onSelectModule(mid)}
+                >
+                  <span aria-hidden="true">{mod.icon}</span>
+                  <span>{mod.labelCn}</span>
+                  {mod.badgeCn && <span className="stage-new-badge">{mod.badgeCn}</span>}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="nav-divider" aria-hidden="true" />
+
+          <div className="desktop-tabs" role="tablist" aria-label={`${currentModule.labelCn}功能分页`}>
+            {currentModule.tabs.map((t) => {
+              const active = !isNewsView && activeTab === t.id;
+              const badge = tabBadges[`${activeModule}:${t.id}`];
+              return (
+                <button
+                  key={`${activeModule}-${t.id}`}
+                  type="button"
+                  role="tab"
+                  id={`tab-${activeModule}-${t.id}`}
+                  aria-selected={active}
+                  className={`tab-btn ${active ? 'active' : ''}`}
+                  onClick={() => onSelectTab(t.id)}
+                >
+                  <span>{t.label}</span>
+                  {badge !== undefined && badge !== '' && (
+                    <span className="tab-badge">{badge}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            id="tab-news"
+            className={`global-news-tab ${isNewsView ? 'active' : ''}`}
+            onClick={onOpenNews}
+          >
+            <span aria-hidden="true">📰</span>
+            <span>热修与资讯</span>
+            {hasPinnedHotfix && <span className="hotfix-dot" aria-hidden="true" />}
+          </button>
         </div>
       </div>
 
-      <nav className="mobile-bottom-nav no-print" aria-label="移动端导航">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            className={`mob-tab ${activeTab === t.id ? 'active' : ''}`}
-            onClick={() => onSelectTab(t.id)}
-          >
-            <span className="mob-icon" aria-hidden="true">
-              {t.icon}
-            </span>
-            <span>{t.mobLabel}</span>
-          </button>
-        ))}
+      {/* Mobile single-row bottom tab bar scoped to active module (6 items, zero horizontal scroll) */}
+      <nav className="mobile-bottom-nav no-print" aria-label={`${currentModule.labelCn}移动端导航`}>
+        {currentModule.tabs.map((t) => {
+          const active = !isNewsView && activeTab === t.id;
+          return (
+            <button
+              key={`${activeModule}-${t.id}`}
+              type="button"
+              id={`mob-tab-${activeModule}-${t.id}`}
+              className={`mob-tab ${active ? 'active' : ''}`}
+              onClick={() => onSelectTab(t.id)}
+            >
+              <span className="mob-icon" aria-hidden="true">
+                {t.icon}
+              </span>
+              <span className="mob-lbl">{t.mobLabel}</span>
+            </button>
+          );
+        })}
       </nav>
     </>
   );

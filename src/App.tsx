@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import {
   collection,
@@ -29,16 +29,29 @@ import {
   signOutUser,
 } from './firebase';
 import {
-  AppTab,
   BisCatalog,
   Faction,
   ItemRecord,
   MarketKey,
+  ModuleId,
   NewsPayload,
+  P1RaidsSubTab,
+  P1Tab,
+  PreRaidTab,
   Ruleset,
   UserPriceReportDoc,
 } from './types';
 import { isEmbeddedIframe, obtainedKey } from './utils';
+import {
+  buildSearchParams,
+  readRouteFromSearch,
+} from './modules/registry';
+import {
+  getCachedP1Bundle,
+  loadP1Bundle,
+  P1LoadedBundle,
+  prefetchP1Bundle,
+} from './modules/p1Loader';
 import { TopNavigator } from './components/TopNavigator';
 import { PaperDollStrip } from './components/PaperDollStrip';
 import { GearSection } from './components/GearSection';
@@ -50,8 +63,10 @@ import { Pre60RoutesSection } from './components/Pre60RoutesSection';
 import { NewsSection } from './components/NewsSection';
 import { SourcesFooterSection } from './components/SourcesFooterSection';
 
+const LazyP1ModuleView = React.lazy(() => import('./components/p1/P1ModuleView'));
+
 const catalog = rawCatalog as unknown as BisCatalog;
-const itemsDb = rawItemsDb as unknown as Record<string, ItemRecord>;
+const baseItemsDb = rawItemsDb as unknown as Record<string, ItemRecord>;
 
 interface ProgressMetaState {
   characterNote: string;
@@ -59,56 +74,23 @@ interface ProgressMetaState {
   exists: boolean;
 }
 
-function readInitialUrlState() {
-  const params = new URLSearchParams(window.location.search);
-  const def = catalog.default_state;
-  const clsParam = params.get('class');
-  const validClass = catalog.classes.find((c) => c.id === clsParam)
-    ? (clsParam as string)
-    : def.class_id;
-  const clsInfo = catalog.classes.find((c) => c.id === validClass)!;
-  const specParam = params.get('spec');
-  const validSpec =
-    specParam && clsInfo.spec_ids.includes(specParam)
-      ? specParam
-      : clsInfo.spec_ids.includes(def.spec_id)
-        ? def.spec_id
-        : clsInfo.spec_ids[0];
-  const dualParam = params.get('dual');
-  const validDual =
-    dualParam && clsInfo.spec_ids.includes(dualParam) && dualParam !== validSpec
-      ? dualParam
-      : '';
-  const facParam = params.get('faction');
-  const validFac: Faction = facParam === 'alliance' ? 'alliance' : 'horde';
-  const rsParam = params.get('ruleset');
-  const validRs: Ruleset = rsParam === 'pve' ? 'pve' : 'pvp';
-  const tabParam = params.get('tab');
-  const validTab: AppTab = (
-    ['gear', 'routes', 't05', 'stats', 'planner', 'boe', 'news'].includes(tabParam || '')
-      ? tabParam
-      : 'gear'
-  ) as AppTab;
-
-  return {
-    classId: validClass,
-    specId: validSpec,
-    secondarySpecId: validDual,
-    faction: validFac,
-    ruleset: validRs,
-    tab: validTab,
-  };
-}
-
 export const App: React.FC = () => {
-  const init = useMemo(() => readInitialUrlState(), []);
+  const init = useMemo(() => readRouteFromSearch(window.location.search, catalog), []);
   const [classId, setClassId] = useState(init.classId);
   const [specId, setSpecId] = useState(init.specId);
   const [secondarySpecId, setSecondarySpecId] = useState(init.secondarySpecId);
   const [faction, setFaction] = useState<Faction>(init.faction);
   const [ruleset, setRuleset] = useState<Ruleset>(init.ruleset);
-  const [activeTab, setActiveTab] = useState<AppTab>(init.tab);
+  const [activeModule, setActiveModule] = useState<ModuleId>(init.moduleId);
+  const [tabByModule, setTabByModule] = useState<Record<ModuleId, string>>(init.tabByModule);
+  const [isNewsView, setIsNewsView] = useState<boolean>(init.isNewsView);
+  const [raidsSubTab, setRaidsSubTab] = useState<P1RaidsSubTab>(init.raidsSubTab);
   const [flashedSlot, setFlashedSlot] = useState<string | null>(null);
+
+  // Lazy-loaded P1 Raids bundle (never downloaded on initial Pre-Raid paint)
+  const [p1Bundle, setP1Bundle] = useState<P1LoadedBundle | null>(() => getCachedP1Bundle());
+  const [p1Loading, setP1Loading] = useState(false);
+  const [p1Error, setP1Error] = useState<string | null>(null);
 
   // Auth & Firestore sync state (zero unauthenticated reads)
   const [user, setUser] = useState<User | null>(null);
@@ -137,6 +119,34 @@ export const App: React.FC = () => {
   const importRef = useRef<HTMLInputElement>(null);
 
   const standaloneUrl = useMemo(() => normalizeLocalhostForAuth(), []);
+
+  const ensureP1Loaded = () => {
+    if (p1Bundle || p1Loading) return;
+    setP1Loading(true);
+    setP1Error(null);
+    loadP1Bundle()
+      .then((bundle) => {
+        setP1Bundle(bundle);
+      })
+      .catch((err) => {
+        setP1Error(err instanceof Error ? err.message : '加载 P1 数据失败，请重试');
+      })
+      .finally(() => {
+        setP1Loading(false);
+      });
+  };
+
+  useEffect(() => {
+    if (activeModule === 'p1' && !p1Bundle) {
+      ensureP1Loaded();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModule, p1Bundle]);
+
+  const itemsDb = useMemo(
+    () => (p1Bundle ? { ...baseItemsDb, ...p1Bundle.p1ItemsDb } : baseItemsDb),
+    [p1Bundle]
+  );
 
   const fetchNews = async () => {
     setNewsLoading(true);
@@ -167,18 +177,22 @@ export const App: React.FC = () => {
     }, 3200);
   };
 
-  // Sync URL query params for sharing / bookmarking
+  // Sync URL query params for sharing / bookmarking (backward-compatible)
   useEffect(() => {
-    const params = new URLSearchParams();
-    params.set('class', classId);
-    params.set('spec', specId);
-    if (secondarySpecId) params.set('dual', secondarySpecId);
-    params.set('faction', faction);
-    params.set('ruleset', ruleset);
-    params.set('tab', activeTab);
+    const params = buildSearchParams({
+      classId,
+      specId,
+      secondarySpecId,
+      faction,
+      ruleset,
+      moduleId: activeModule,
+      isNewsView,
+      tabByModule,
+      raidsSubTab,
+    });
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [classId, specId, secondarySpecId, faction, ruleset, activeTab]);
+  }, [classId, specId, secondarySpecId, faction, ruleset, activeModule, isNewsView, tabByModule, raidsSubTab]);
 
   // Auth listener + gated top-level Firestore listeners
   useEffect(() => {
@@ -661,8 +675,23 @@ export const App: React.FC = () => {
     if (secondarySpecId === nextSpecId) setSecondarySpecId('');
   };
 
+  const handleSelectModule = (nextModule: ModuleId) => {
+    setIsNewsView(false);
+    setActiveModule(nextModule);
+    if (nextModule === 'p1' && !p1Bundle) {
+      ensureP1Loaded();
+    }
+  };
+
+  const handleSelectTab = (tabId: string) => {
+    setIsNewsView(false);
+    setTabByModule((prev) => ({ ...prev, [activeModule]: tabId }));
+  };
+
   const handleJumpToSlot = (slotKey: string) => {
-    setActiveTab('gear');
+    setIsNewsView(false);
+    setTabByModule((prev) => ({ ...prev, preraid: 'gear' }));
+    setActiveModule('preraid');
     window.setTimeout(() => {
       const el = document.getElementById(`slot-${slotKey}`);
       if (el) {
@@ -684,9 +713,43 @@ export const App: React.FC = () => {
       });
   };
 
+  const activeTab = tabByModule[activeModule] || (activeModule === 'p1' ? 'gear' : 'gear');
+
   const mainRealsNeeded = facData.real_priority
     .filter((r) => r.is_main)
     .reduce((sum, r) => sum + r.cost_reals, 0);
+
+  // P1 Hero Summary metrics (when P1 bundle is loaded)
+  const p1FacData = p1Bundle?.p1Catalog.specs[activeSpec.id]?.factions[faction];
+  const p1MainTotal = p1FacData ? p1FacData.slots.filter((s) => s.choices.length > 0).length : 0;
+  const p1MainDone = p1FacData
+    ? p1FacData.slots.filter(
+        (s) => s.choices[0] && obtainedSet.has(obtainedKey(s.slot, s.choices[0].item_id))
+      ).length
+    : 0;
+  const p1MainPct = p1MainTotal > 0 ? Math.round((p1MainDone / p1MainTotal) * 100) : 0;
+  const p1NeedChangeSlots = p1FacData
+    ? p1FacData.slots.filter((s) => s.preraid_comparison !== 'keep')
+    : [];
+  const p1RemainNeedChange = p1NeedChangeSlots.filter(
+    (s) => s.choices[0] && !obtainedSet.has(obtainedKey(s.slot, s.choices[0].item_id))
+  ).length;
+  const p1TokenGroup = p1Bundle?.p1T1Sets.token_groups.find((g) =>
+    g.classes.includes(activeClass.id)
+  );
+  const p1RaidDropsCount = p1FacData?.preraid_diff_summary.raid_drops_count ?? 0;
+
+  const hasPinnedHotfix = Boolean(
+    newsData?.items.some((i) => i.pinned && i.category === 'hotfix')
+  );
+
+  const tabBadges: Record<string, string | number | undefined> = {
+    'preraid:gear': `${mainDoneCount}/${mainTotalCount}`,
+    'preraid:t05': 8,
+    'p1:gear': p1FacData ? `${p1MainDone}/${p1MainTotal}` : undefined,
+    'p1:diff': p1FacData ? `差${p1RemainNeedChange}` : undefined,
+    'p1:t1': '18套',
+  };
 
   return (
     <div className="app-shell">
@@ -697,17 +760,24 @@ export const App: React.FC = () => {
         secondarySpecId={secondarySpecId}
         faction={faction}
         ruleset={ruleset}
+        activeModule={activeModule}
         activeTab={activeTab}
+        isNewsView={isNewsView}
+        hasPinnedHotfix={hasPinnedHotfix}
         user={user}
         authBusy={authBusy}
-        mainDoneCount={mainDoneCount}
-        mainTotalCount={mainTotalCount}
+        tabBadges={tabBadges}
         onSelectClass={handleSelectClass}
         onSelectSpec={handleSelectSpec}
         onSelectDualSpec={setSecondarySpecId}
         onSelectFaction={setFaction}
         onSelectRuleset={setRuleset}
-        onSelectTab={setActiveTab}
+        onSelectModule={handleSelectModule}
+        onSelectTab={handleSelectTab}
+        onOpenNews={() => setIsNewsView(true)}
+        onPrefetchModule={(mid) => {
+          if (mid === 'p1') prefetchP1Bundle();
+        }}
         onSignIn={async () => {
           await ensureSignedIn();
         }}
@@ -718,6 +788,32 @@ export const App: React.FC = () => {
       />
 
       <main className="main-content container">
+        {/* Mobile prominent stage switcher bar (scrolls with content while sticky header keeps compact switch) */}
+        <div className="mobile-stage-bar no-print" role="tablist" aria-label="移动端阶段切换">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isNewsView && activeModule === 'preraid'}
+            className={`mobile-stage-btn ${!isNewsView && activeModule === 'preraid' ? 'active' : ''}`}
+            onClick={() => handleSelectModule('preraid')}
+          >
+            <span aria-hidden="true">🛡️</span>
+            <span>团本前毕业</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isNewsView && activeModule === 'p1'}
+            className={`mobile-stage-btn ${!isNewsView && activeModule === 'p1' ? 'active' : ''}`}
+            onTouchStart={prefetchP1Bundle}
+            onClick={() => handleSelectModule('p1')}
+          >
+            <span aria-hidden="true">🔥</span>
+            <span>P1 团本</span>
+            <span className="stage-new-badge">新</span>
+          </button>
+        </div>
+
         {authBanner && (
           <div className="banner banner-warn">
             <span>{authBanner.message}</span>
@@ -759,7 +855,7 @@ export const App: React.FC = () => {
         )}
 
         {!tickerDismissed &&
-          activeTab !== 'news' &&
+          !isNewsView &&
           newsData &&
           (() => {
             const topHotfix =
@@ -793,7 +889,7 @@ export const App: React.FC = () => {
                   <button
                     type="button"
                     className="btn btn-sm"
-                    onClick={() => setActiveTab('news')}
+                    onClick={() => setIsNewsView(true)}
                   >
                     查看热修详情 →
                   </button>
@@ -810,7 +906,7 @@ export const App: React.FC = () => {
             );
           })()}
 
-        {/* Hero Summary Panel */}
+        {/* Module-Aware Hero Summary Panel */}
         <section className="hero-summary">
           <div className="panel spec-hero-meta">
             <div className="spec-hero-heading">
@@ -819,7 +915,16 @@ export const App: React.FC = () => {
                 {faction === 'horde' ? '部落' : '联盟'}
               </span>
               <span className="tag tag-vendor">{ruleset.toUpperCase()}</span>
-              <span className="tag tag-t05">T0.5 · {activeSpec.t05_spec_version_cn}版</span>
+              {activeModule === 'p1' ? (
+                <>
+                  <span className="tag tag-raid">P1 团本</span>
+                  {p1TokenGroup && (
+                    <span className="tag tag-token-drop">T1 · {p1TokenGroup.name_cn}组</span>
+                  )}
+                </>
+              ) : (
+                <span className="tag tag-t05">T0.5 · {activeSpec.t05_spec_version_cn}版</span>
+              )}
             </div>
 
             <div className="spec-priority-strip">
@@ -827,70 +932,153 @@ export const App: React.FC = () => {
                 <b>核心属性优先级：</b>
                 {activeSpec.stat_priority.priority_text || '见属性与命中核算页'}
               </div>
-              {(() => {
-                if (facData.cap_audit.hit_kind !== 'spell_hit') return null;
-                const pen = activeSpec.stat_priority.weights.find(
-                  (w) => w.stat_key === 'spell_penetration' || w.stat_cn === '法术穿透'
-                );
-                const hit = activeSpec.stat_priority.weights.find(
-                  (w) => w.stat_key === 'hit' || w.stat_cn === '命中'
-                );
-                if (!pen || !hit || pen.value <= 0 || hit.value <= 0) return null;
-                const ratio = (hit.value / pen.value).toFixed(1);
-                return (
-                  <div style={{ marginTop: 4, fontSize: 11.5, color: 'var(--ink-secondary)' }}>
-                    口径说明：按同词条预算性价比排序；按单点换算，未满 17% 上限前 1% 命中（{hit.value} EP）≈ {ratio} 点法术穿透（{pen.value} EP/点）
-                  </div>
-                );
-              })()}
+              {activeModule === 'p1' ? (
+                <div style={{ marginTop: 4, fontSize: 11.5, color: 'var(--ink-secondary)' }}>
+                  团本规则：深穴(10) / 海加尔峰(20) / 奥妮克希亚(40) · 每周四 07:00（UTC+8）重置 · 世界增益进团本自动移除
+                </div>
+              ) : (
+                (() => {
+                  if (facData.cap_audit.hit_kind !== 'spell_hit') return null;
+                  const pen = activeSpec.stat_priority.weights.find(
+                    (w) => w.stat_key === 'spell_penetration' || w.stat_cn === '法术穿透'
+                  );
+                  const hit = activeSpec.stat_priority.weights.find(
+                    (w) => w.stat_key === 'hit' || w.stat_cn === '命中'
+                  );
+                  if (!pen || !hit || pen.value <= 0 || hit.value <= 0) return null;
+                  const ratio = (hit.value / pen.value).toFixed(1);
+                  return (
+                    <div style={{ marginTop: 4, fontSize: 11.5, color: 'var(--ink-secondary)' }}>
+                      口径说明：按同词条预算性价比排序；按单点换算，未满 17% 上限前 1% 命中（{hit.value} EP）≈ {ratio} 点法术穿透（{pen.value} EP/点）
+                    </div>
+                  );
+                })()
+              )}
             </div>
 
-            <div className="hero-quick-stats">
-              <div className="mini-stat-box">
-                <div className="mini-stat-label">装备面板{facData.cap_audit.hit_label}</div>
-                <div className="mini-stat-val gold">
-                  {facData.cap_audit.total_gear_hit}%
-                  {facData.cap_audit.cap_target > 0 ? ` / ${facData.cap_audit.cap_target}%` : ''}
+            {activeModule === 'p1' ? (
+              <div className="hero-quick-stats">
+                <button
+                  type="button"
+                  className="mini-stat-box"
+                  style={{ textAlign: 'left', border: '1px solid var(--border-hairline)', cursor: 'pointer' }}
+                  onClick={() => {
+                    setIsNewsView(false);
+                    setTabByModule((prev) => ({ ...prev, p1: 'diff' }));
+                  }}
+                >
+                  <div className="mini-stat-label">较团本前需换装</div>
+                  <div className="mini-stat-val gold">
+                    {p1FacData ? `差 ${p1RemainNeedChange} / ${p1NeedChangeSlots.length}` : '加载中…'}
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  className="mini-stat-box"
+                  style={{ textAlign: 'left', border: '1px solid var(--border-hairline)', cursor: 'pointer' }}
+                  onClick={() => {
+                    setIsNewsView(false);
+                    setTabByModule((prev) => ({ ...prev, p1: 't1' }));
+                  }}
+                >
+                  <div className="mini-stat-label">T1 代币分组</div>
+                  <div className="mini-stat-val">
+                    {p1TokenGroup ? `${p1TokenGroup.name_cn}组` : '加载中…'}
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  className="mini-stat-box"
+                  style={{ textAlign: 'left', border: '1px solid var(--border-hairline)', cursor: 'pointer' }}
+                  onClick={() => {
+                    setIsNewsView(false);
+                    setTabByModule((prev) => ({ ...prev, p1: 'loot' }));
+                  }}
+                >
+                  <div className="mini-stat-label">主选团本掉落</div>
+                  <div className="mini-stat-val ok">
+                    {p1FacData ? `${p1RaidDropsCount} 件` : '加载中…'}
+                  </div>
+                </button>
+              </div>
+            ) : (
+              <div className="hero-quick-stats">
+                <div className="mini-stat-box">
+                  <div className="mini-stat-label">装备面板{facData.cap_audit.hit_label}</div>
+                  <div className="mini-stat-val gold">
+                    {facData.cap_audit.total_gear_hit}%
+                    {facData.cap_audit.cap_target > 0 ? ` / ${facData.cap_audit.cap_target}%` : ''}
+                  </div>
+                </div>
+                <div className="mini-stat-box">
+                  <div className="mini-stat-label">主选需牌子</div>
+                  <div className="mini-stat-val">{mainRealsNeeded} 牌</div>
+                </div>
+                <div className="mini-stat-box">
+                  <div className="mini-stat-label">可玩种族</div>
+                  <div style={{ fontSize: 12, color: 'var(--ink-primary)', marginTop: 4, lineHeight: 1.3 }}>
+                    {(faction === 'horde' ? activeClass.horde_races : activeClass.alliance_races).join('、')}
+                  </div>
                 </div>
               </div>
-              <div className="mini-stat-box">
-                <div className="mini-stat-label">主选需牌子</div>
-                <div className="mini-stat-val">{mainRealsNeeded} 牌</div>
-              </div>
-              <div className="mini-stat-box">
-                <div className="mini-stat-label">可玩种族</div>
-                <div style={{ fontSize: 12, color: 'var(--ink-primary)', marginTop: 4, lineHeight: 1.3 }}>
-                  {(faction === 'horde' ? activeClass.horde_races : activeClass.alliance_races).join('、')}
-                </div>
-              </div>
-            </div>
+            )}
           </div>
 
           <div className="panel progress-card">
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
-                <span style={{ fontWeight: 700, fontSize: 14 }}>毕业收集进度</span>
-                <span
-                  className="mono"
-                  style={{
-                    fontSize: 16,
-                    fontWeight: 700,
-                    color: mainDoneCount === mainTotalCount ? 'var(--status-ok)' : 'var(--accent-brass-bright)',
-                  }}
-                >
-                  {mainDoneCount} / {mainTotalCount} ({mainPct}%)
-                </span>
-              </div>
-              <div className="progress-bar-track">
-                <div
-                  className={`progress-bar-fill ${mainDoneCount === mainTotalCount ? 'is-ok' : ''}`}
-                  style={{ width: `${mainPct}%` }}
-                />
-              </div>
-              <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 7 }}>
-                共已勾选 {obtainedItems.length} 件（含备选与 T0）·{' '}
-                {user ? '已开启跨端自动同步' : '勾选时将弹出登录并自动同步到云端'}
-              </div>
+              {activeModule === 'p1' ? (
+                <>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
+                    <span style={{ fontWeight: 700, fontSize: 14 }}>P1 主选毕业进度</span>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: 16,
+                        fontWeight: 700,
+                        color: p1MainTotal > 0 && p1MainDone === p1MainTotal ? 'var(--status-ok)' : 'var(--accent-brass-bright)',
+                      }}
+                    >
+                      {p1FacData ? `${p1MainDone} / ${p1MainTotal} (${p1MainPct}%)` : '—'}
+                    </span>
+                  </div>
+                  <div className="progress-bar-track">
+                    <div
+                      className={`progress-bar-fill ${p1MainTotal > 0 && p1MainDone === p1MainTotal ? 'is-ok' : ''}`}
+                      style={{ width: `${p1MainPct}%` }}
+                    />
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 7 }}>
+                    与团本前共用已获取记录（共 {obtainedItems.length} 件）·{' '}
+                    {p1FacData ? `较团本前还差 ${p1RemainNeedChange} 件需换` : '正在加载 P1 数据…'}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
+                    <span style={{ fontWeight: 700, fontSize: 14 }}>毕业收集进度</span>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: 16,
+                        fontWeight: 700,
+                        color: mainDoneCount === mainTotalCount ? 'var(--status-ok)' : 'var(--accent-brass-bright)',
+                      }}
+                    >
+                      {mainDoneCount} / {mainTotalCount} ({mainPct}%)
+                    </span>
+                  </div>
+                  <div className="progress-bar-track">
+                    <div
+                      className={`progress-bar-fill ${mainDoneCount === mainTotalCount ? 'is-ok' : ''}`}
+                      style={{ width: `${mainPct}%` }}
+                    />
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 7 }}>
+                    共已勾选 {obtainedItems.length} 件（含备选与 T0）·{' '}
+                    {user ? '已开启跨端自动同步' : '勾选时将弹出登录并自动同步到云端'}
+                  </div>
+                </>
+              )}
               {currentProgress.characterNote && (
                 <div style={{ fontSize: 12, color: 'var(--ink-secondary)', marginTop: 6, padding: '5px 8px', background: 'var(--bg-inset)', borderRadius: 6 }}>
                   备注：{currentProgress.characterNote}
@@ -942,90 +1130,8 @@ export const App: React.FC = () => {
           </div>
         </section>
 
-        {/* Active Tab Content */}
-        {activeTab === 'gear' && (
-          <>
-            <PaperDollStrip
-              slots={facData.slots}
-              itemsDb={itemsDb}
-              obtainedSet={obtainedSet}
-              sharedDualIds={sharedDualIds}
-              onJumpToSlot={handleJumpToSlot}
-            />
-            <GearSection
-              slots={facData.slots}
-              itemsDb={itemsDb}
-              faction={faction}
-              obtainedSet={obtainedSet}
-              sharedDualIds={sharedDualIds}
-              dualSpecLabel={dualSpec?.spec_cn || ''}
-              flashedSlot={flashedSlot}
-              onToggleObtained={handleToggleObtained}
-            />
-          </>
-        )}
-
-        {activeTab === 'routes' && (
-          <Pre60RoutesSection
-            activeClass={activeClass}
-            activeSpec={activeSpec}
-            dualSpec={dualSpec}
-            faction={faction}
-            ruleset={ruleset}
-            itemsDb={itemsDb}
-            baselinePrices={catalog.baseline_boe_prices}
-            userReports={allUserReports}
-            obtainedSet={obtainedSet}
-            onToggleObtained={handleToggleObtained}
-            onJumpToBoeTab={() => setActiveTab('boe')}
-          />
-        )}
-
-        {activeTab === 'stats' && (
-          <StatAndCapSection
-            spec={activeSpec}
-            facData={facData}
-            itemsDb={itemsDb}
-          />
-        )}
-
-        {activeTab === 't05' && (
-          <T05UpgradeSection
-            classInfo={activeClass}
-            activeT05VersionEn={activeSpec.t05_spec_version}
-            faction={faction}
-            itemsDb={itemsDb}
-            obtainedSet={obtainedSet}
-            onToggleObtained={handleToggleObtained}
-          />
-        )}
-
-        {activeTab === 'planner' && (
-          <PurchasePlannerSection
-            catalog={catalog}
-            spec={activeSpec}
-            facData={facData}
-            secondarySpecId={secondarySpecId}
-            faction={faction}
-            itemsDb={itemsDb}
-            obtainedSet={obtainedSet}
-            onToggleObtained={handleToggleObtained}
-          />
-        )}
-
-        {activeTab === 'boe' && (
-          <BoeMarketSection
-            boeList={facData.boe_list}
-            itemsDb={itemsDb}
-            baselinePrices={catalog.baseline_boe_prices}
-            userReports={allUserReports}
-            faction={faction}
-            ruleset={ruleset}
-            onSubmitPriceReport={handleSubmitPriceReport}
-          />
-        )}
-
-        {activeTab === 'news' && (
+        {/* Active View Content */}
+        {isNewsView ? (
           <NewsSection
             newsData={newsData}
             loading={newsLoading}
@@ -1036,10 +1142,150 @@ export const App: React.FC = () => {
             onRefresh={fetchNews}
             onSelectClass={handleSelectClass}
           />
+        ) : activeModule === 'p1' ? (
+          p1Error ? (
+            <div className="panel" style={{ textAlign: 'center', padding: 36 }}>
+              <div style={{ color: 'var(--status-danger)', marginBottom: 12 }}>
+                P1 团本数据加载失败：{p1Error}
+              </div>
+              <button type="button" className="btn btn-primary" onClick={ensureP1Loaded}>
+                重新加载
+              </button>
+            </div>
+          ) : !p1Bundle ? (
+            <div className="panel p1-loading-box">
+              <div className="p1-loading-spinner" />
+              <div>正在按需加载 P1 团本数据包（612 件新物品与 23 位首领掉落）…</div>
+            </div>
+          ) : (
+            <Suspense
+              fallback={
+                <div className="panel p1-loading-box">
+                  <div className="p1-loading-spinner" />
+                  <div>正在渲染 P1 团本视图…</div>
+                </div>
+              }
+            >
+              <LazyP1ModuleView
+                bundle={p1Bundle}
+                catalog={catalog}
+                activeClass={activeClass}
+                activeSpec={activeSpec}
+                dualSpec={dualSpec}
+                preraidFacData={facData}
+                faction={faction}
+                ruleset={ruleset}
+                activeTab={activeTab as P1Tab}
+                raidsSubTab={raidsSubTab}
+                itemsDb={itemsDb}
+                baselinePrices={catalog.baseline_boe_prices}
+                userReports={allUserReports}
+                obtainedSet={obtainedSet}
+                onSelectTab={(nextTab) =>
+                  setTabByModule((prev) => ({ ...prev, p1: nextTab }))
+                }
+                onChangeRaidsSubTab={setRaidsSubTab}
+                onToggleObtained={handleToggleObtained}
+                onSubmitPriceReport={handleSubmitPriceReport}
+              />
+            </Suspense>
+          )
+        ) : (
+          <>
+            {(activeTab as PreRaidTab) === 'gear' && (
+              <>
+                <PaperDollStrip
+                  slots={facData.slots}
+                  itemsDb={itemsDb}
+                  obtainedSet={obtainedSet}
+                  sharedDualIds={sharedDualIds}
+                  onJumpToSlot={handleJumpToSlot}
+                />
+                <GearSection
+                  slots={facData.slots}
+                  itemsDb={itemsDb}
+                  faction={faction}
+                  obtainedSet={obtainedSet}
+                  sharedDualIds={sharedDualIds}
+                  dualSpecLabel={dualSpec?.spec_cn || ''}
+                  flashedSlot={flashedSlot}
+                  onToggleObtained={handleToggleObtained}
+                />
+              </>
+            )}
+
+            {(activeTab as PreRaidTab) === 'routes' && (
+              <Pre60RoutesSection
+                activeClass={activeClass}
+                activeSpec={activeSpec}
+                dualSpec={dualSpec}
+                faction={faction}
+                ruleset={ruleset}
+                itemsDb={itemsDb}
+                baselinePrices={catalog.baseline_boe_prices}
+                userReports={allUserReports}
+                obtainedSet={obtainedSet}
+                onToggleObtained={handleToggleObtained}
+                onJumpToBoeTab={() =>
+                  setTabByModule((prev) => ({ ...prev, preraid: 'boe' }))
+                }
+              />
+            )}
+
+            {(activeTab as PreRaidTab) === 'stats' && (
+              <StatAndCapSection
+                spec={activeSpec}
+                facData={facData}
+                itemsDb={itemsDb}
+              />
+            )}
+
+            {(activeTab as PreRaidTab) === 't05' && (
+              <T05UpgradeSection
+                classInfo={activeClass}
+                activeT05VersionEn={activeSpec.t05_spec_version}
+                faction={faction}
+                itemsDb={itemsDb}
+                obtainedSet={obtainedSet}
+                onToggleObtained={handleToggleObtained}
+              />
+            )}
+
+            {(activeTab as PreRaidTab) === 'planner' && (
+              <PurchasePlannerSection
+                catalog={catalog}
+                spec={activeSpec}
+                facData={facData}
+                secondarySpecId={secondarySpecId}
+                faction={faction}
+                itemsDb={itemsDb}
+                obtainedSet={obtainedSet}
+                onToggleObtained={handleToggleObtained}
+              />
+            )}
+
+            {(activeTab as PreRaidTab) === 'boe' && (
+              <BoeMarketSection
+                boeList={facData.boe_list}
+                itemsDb={itemsDb}
+                baselinePrices={catalog.baseline_boe_prices}
+                userReports={allUserReports}
+                faction={faction}
+                ruleset={ruleset}
+                onSubmitPriceReport={handleSubmitPriceReport}
+              />
+            )}
+          </>
         )}
       </main>
 
-      <SourcesFooterSection spec={activeSpec} generatedAt={catalog.generated_at} />
+      <SourcesFooterSection
+        spec={activeSpec}
+        generatedAt={catalog.generated_at}
+        activeModule={activeModule}
+        p1GeneratedAt={p1Bundle?.p1Catalog.generated_at_utc8}
+        p1Sources={p1Bundle?.p1Catalog.data_sources}
+      />
 
       {noteModalOpen && (
         <div className="modal-backdrop" onClick={() => setNoteModalOpen(false)}>
