@@ -1,8 +1,57 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-24T11:00:00+08:00",
+  "updated_at_utc8": "2026-12-25T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2026-12-25-winter-veil-gifts",
+      "category": "event",
+      "published_at_utc8": "2026-12-25T00:00:00+08:00",
+      "title": "冬幕节：12 月 25 日冬幕树下可领取冬天爷爷的礼物",
+      "summary": "国服冬幕节活动进行中。12 月 25 日当天，冬天爷爷会在冬幕树下为每位玩家留下礼物，记得到主城冬幕树下拆开。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://wow.blizzard.cn/news/24315750/index.html",
+      "source_date": "2026-12-25",
+      "retrieved_at_utc8": "2026-12-25",
+      "pinned": true
+    },
+    {
+      "id": "2026-12-24-ptr-1602-sundered-armor",
+      "category": "news",
+      "published_at_utc8": "2026-12-24T12:00:00+08:00",
+      "title": "1.60.2 测试服数据：破甲攻击与破甲共用同一个减益",
+      "summary": "1.60.2 测试服游戏文件显示，战士的破甲攻击与盗贼的破甲将叠加同一个名为 Sundered Armor 的 5 层减益，各等级降低的护甲值相同。此为数据挖掘，暴雪尚未公布。",
+      "gear_impact": "若正式上线，团本中战士与盗贼不再需要分别承担破甲，盗贼的破甲天赋价值可能变化；未实装前不调整主表。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "warrior",
+        "rogue"
+      ],
+      "source_url": "https://warcraftmaps.com/news/sunder-armor-expose-armor-share-debuff-1-60-2-ptr",
+      "source_date": "2026-12-24",
+      "retrieved_at_utc8": "2026-12-25",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-24-ptr-1602-taldramir-cheaper",
+      "category": "news",
+      "published_at_utc8": "2026-12-24T12:00:00+08:00",
+      "title": "1.60.2 测试服数据：传说治疗法杖 Taldramir 五个制作部件材料减少",
+      "summary": "Taldramir 由海加尔峰掉落的史诗法杖开启，仅德鲁伊、牧师、萨满可用。1.60.2 测试服文件显示五个制作部件所需的主要稀有材料减少，按当前拍卖行价格约便宜 570–850 金。暴雪尚未公布。",
+      "gear_impact": "治疗德、牧师、萨满的传说法杖成本可能下降；未实装前不调整数据。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "druid",
+        "priest",
+        "shaman"
+      ],
+      "source_url": "https://warcraftmaps.com/news/taldramir-crafted-components-cheaper-1-60-2-ptr",
+      "source_date": "2026-12-24",
+      "retrieved_at_utc8": "2026-12-25",
+      "pinned": false
+    },
     {
       "id": "2026-12-24-cn-mage-fire-arcane-buff",
       "category": "hotfix",
