@@ -1,8 +1,36 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-25T11:00:00+08:00",
+  "updated_at_utc8": "2026-12-26T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2026-12-26-green-helper-box-bug",
+      "category": "event",
+      "published_at_utc8": "2026-12-26T08:11:00+08:00",
+      "title": "冬幕节礼物中的绿色小助手宠物（Green Helper Box）暂时无法学习",
+      "summary": "欧美玩家从 12 月 25 日起反馈，使用冬幕节礼物开出的 Green Helper Box 时提示无法学习该宠物，重登、关闭插件、换职业都无效。暴雪尚未回复，国服是否受影响尚未确认。建议先保留盒子，暂时不要在拍卖行购买。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/green-helper-box-winter-veil-pet-cannot-be-learned",
+      "source_date": "2026-12-26",
+      "retrieved_at_utc8": "2026-12-26",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-26-holiday-schedule",
+      "category": "event",
+      "published_at_utc8": "2026-12-25T23:05:00+08:00",
+      "title": "近期活动：12/27 荆棘谷钓鱼大赛、1/2 冬幕节结束、1/4 暗月马戏团",
+      "summary": "12 月 27 日（周日）14:00–16:00（服务器时间）举行荆棘谷钓鱼大赛，需要 40 条斑点可口鱼和 225 钓鱼技能。冬幕节于 1 月 2 日结束，客户端日历在当天 06:00 截止，因此 1 月 1 日是最后一个完整的整天。暗月马戏团 1 月 4 日至 10 日在艾尔文森林闪金镇南侧开放。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/this-week-december-25-january-4-presents-reset-darkmoon",
+      "source_date": "2026-12-25",
+      "retrieved_at_utc8": "2026-12-26",
+      "pinned": false
+    },
     {
       "id": "2026-12-25-winter-veil-gifts",
       "category": "event",
