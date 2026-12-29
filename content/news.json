@@ -1,8 +1,50 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-26T11:00:00+08:00",
+  "updated_at_utc8": "2026-12-29T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2026-12-29-associate-game-director-johnny-cash",
+      "category": "news",
+      "published_at_utc8": "2026-12-28T23:00:00+08:00",
+      "title": "Johnny Cash 出任《魔兽世界：无限》与经典怀旧服副游戏总监",
+      "summary": "暴雪设计师 Johnny Cash 上周在社交媒体宣布，已出任《魔兽世界：无限》和经典怀旧服的副游戏总监（Associate Game Director）。他 2012 年以实习生身份加入暴雪，曾任《魔兽世界》首席任务设计师，2026 年回到暴雪参与无限服的核心设计。他表示团队的愿望清单很长，正在做的内容之后会公布。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://massivelyop.com/2026/12/28/world-of-warcraft-forever-gets-a-new-associate-game-director-my-literal-dream-job/",
+      "source_date": "2026-12-28",
+      "retrieved_at_utc8": "2026-12-29",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-28-ptr-1602-character-location-move",
+      "category": "news",
+      "published_at_utc8": "2026-12-28T12:00:00+08:00",
+      "title": "1.60.2 测试服数据：出现一次性「更新角色位置」服务",
+      "summary": "1.60.2 测试服的界面文本里出现了一次性的「更新角色位置」（Update Character Location）服务，可能让一直连到远端服务器、延迟偏高的角色迁移到更近的地区。此为数据挖掘，暴雪尚未公布，也没有上线日期。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/character-location-move-1-60-2-ptr-latency-fix",
+      "source_date": "2026-12-28",
+      "retrieved_at_utc8": "2026-12-29",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-28-rank14-eu-expected-dec30",
+      "category": "event",
+      "published_at_utc8": "2026-12-28T06:53:00+08:00",
+      "title": "粉丝追踪站预计欧服 12 月 30 日出现首批军衔 14",
+      "summary": "粉丝追踪站统计，截至 12 月 25 日有 3,076 名玩家处于军衔 13，尚无人达到军衔 14；预计欧服 12 月 30 日、美服 1 月 5 日出现首批军衔 14。暴雪未确认这些日期，国服进度未统计。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/rank-14-expected-december-30-europe-3000-players-waiting",
+      "source_date": "2026-12-28",
+      "retrieved_at_utc8": "2026-12-29",
+      "pinned": false
+    },
     {
       "id": "2026-12-26-green-helper-box-bug",
       "category": "event",
