@@ -1,8 +1,66 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-29T11:00:00+08:00",
+  "updated_at_utc8": "2026-12-30T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2026-12-30-armory-level60-share-by-class",
+      "category": "news",
+      "published_at_utc8": "2026-12-30T06:09:00+08:00",
+      "title": "英雄榜统计：约四分之一角色已满级，圣骑士是 60 级人数最多的职业",
+      "summary": "WarcraftMaps 英雄榜统计了约 155 万个 10 级以上角色（欧美服，不含国服），其中 24.8% 已到 60 级。萨满满级比例最高（29.5%），猎人最低（20.6%）；圣骑士满级 54,111 人，占全部 60 级角色的 14.1%，排第一。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "paladin"
+      ],
+      "source_url": "https://warcraftmaps.com/news/armory-which-classes-reach-level-60-shaman-first-hunter-last",
+      "source_date": "2026-12-29",
+      "retrieved_at_utc8": "2026-12-30",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-30-winter-veil-ends-darkmoon-jan4",
+      "category": "event",
+      "published_at_utc8": "2026-12-30T02:10:00+08:00",
+      "title": "冬幕节 1 月 2 日结束，暗月马戏团 1 月 4 日开放",
+      "summary": "冬幕节在 1 月 2 日 06:00（服务器时间）结束，礼物不能邮寄给小号，需要在每个角色上各自打开；斯默克伍德商人会随活动离开。暗月马戏团约 1 月 4 日 04:00（服务器时间）在闪金镇南边开放。WarcraftMaps 的拍卖行扫描显示，换 14 格暗月储物箱所需的交换物品约 1g66s–2g37s，比直接买箱子（6–34 金）便宜。时间来自游戏客户端日历，国服以游戏内为准。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/this-week-december-30-january-5-winter-veil-ends-darkmoon-bag-price",
+      "source_date": "2026-12-29",
+      "retrieved_at_utc8": "2026-12-30",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-30-field-of-honor-av-200-kills",
+      "category": "event",
+      "published_at_utc8": "2026-12-30T01:39:00+08:00",
+      "title": "未证实：本周荣誉战场任务要求在奥特兰克山谷击杀 200 人，奖励 1000 军衔点数",
+      "summary": "美服论坛玩家称，本周（第 9 周）荣誉战场周常任务要求在奥特兰克山谷完成 200 次击杀，奖励 1000 军衔点数，约等于其他战场 7 场胜利。Warcraft Tavern 也把第 9 周列为奥山，但没有写击杀数和奖励。暴雪未回应，数字未经游戏文件证实。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/field-of-honor-alterac-valley-200-kills-1000-rank-points",
+      "source_date": "2026-12-29",
+      "retrieved_at_utc8": "2026-12-30",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-30-weekly-gold-quest-titan-relics",
+      "category": "news",
+      "published_at_utc8": "2026-12-30T00:04:00+08:00",
+      "title": "未证实：藏宝海湾 60 级金币周常本周又是泰坦圣物",
+      "summary": "美服论坛玩家称，12 月 29 日美服重置后，藏宝海湾皮克斯·希兹克斯的 60 级金币周常又轮到「泰坦圣物」（沉没的神庙、黑喉要塞、塑形者阶地三本），若属实，上线 9 周里已出现 4 次。暴雪和新闻站都未确认，请先在游戏内查看任务。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/weekly-gold-quest-titan-relics-fourth-time-players-say",
+      "source_date": "2026-12-29",
+      "retrieved_at_utc8": "2026-12-30",
+      "pinned": false
+    },
     {
       "id": "2026-12-29-associate-game-director-johnny-cash",
       "category": "news",
