@@ -1,8 +1,70 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-30T11:00:00+08:00",
+  "updated_at_utc8": "2026-12-31T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2026-12-31-blue-honor-gear-vs-dungeon-sets",
+      "category": "news",
+      "published_at_utc8": "2026-12-31T03:11:00+08:00",
+      "title": "蓝色荣誉套与地下城套装对比：输出圣骑士耐力更高，力量略低",
+      "summary": "WarcraftMaps 对照了 9 个职业各 8 件蓝色荣誉装（物品等级 60，55 级可用，不需要军衔）和 T0 地下城套装，不含套装效果。输出圣骑士的蓝色套耐力 165、力量 88，地下城套为耐力 116、力量 99；蓝色套另有 35 法术伤害和 1.5% 爆击，地下城套另有 7 法术伤害、26 敏捷、1.4% 命中和 0.5% 爆击。8 件蓝色套合计 59,200 荣誉和 95 个战场奖章。军衔奖励是在蓝色件上升级，所以之后冲军装仍要先有对应蓝装。这是社区对照，不是热修。",
+      "gear_impact": "不改现有配装口径。蓝色荣誉套可作为 55 级后、冲军衔前的过渡参考，主表仍按原推荐。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "paladin"
+      ],
+      "source_url": "https://warcraftmaps.com/news/blue-pvp-gear-vs-dungeon-sets-rogue-hunter-agility",
+      "source_date": "2026-12-30",
+      "retrieved_at_utc8": "2026-12-31",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-30-europe-first-rank-14",
+      "category": "event",
+      "published_at_utc8": "2026-12-30T20:06:00+08:00",
+      "title": "欧服出现首批军衔 14，粉丝追踪站统计约 588 人",
+      "summary": "粉丝追踪站 WoW Forever Progress 记录，欧服首位大元帅 Wig Bert（战士）在 12 月 30 日 05:34 UTC（北京时间 13:34）达到军衔 14，首位高阶督军约 11 分钟后出现。截至当天 12:02 UTC，追踪站统计欧服军衔 14 共 588 人，另有 10,773 人在军衔 13。美服进度晚一周。追踪站所见的首位圣骑士军衔 14 出现在 05:46 UTC。暴雪不公布军衔名单，国服进度未统计。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "paladin"
+      ],
+      "source_url": "https://warcraftmaps.com/news/first-rank-14-grand-marshal-high-warlord-europe-94-minutes",
+      "source_date": "2026-12-30",
+      "retrieved_at_utc8": "2026-12-31",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-30-pvp-epics-no-hit",
+      "category": "news",
+      "published_at_utc8": "2026-12-30T20:40:00+08:00",
+      "title": "社区核对：284 件史诗军衔装备都没有命中",
+      "summary": "欧服论坛玩家称无限服史诗 PvP 装备失去了全部命中。WarcraftMaps 核对了军衔奖励页上的 284 件史诗 PvP 装备，没有一件带命中。对比怀旧服，盗贼、战士、猎人、法师的经典史诗套曾有命中；圣骑士、德鲁伊、牧师、术士的经典部件本来就没有命中，因此圣骑士这一点没有变化。蓝色荣誉装不在这次统计里。暴雪未回应。",
+      "gear_impact": "不改配装口径。圣骑士史诗军装相对怀旧服没有因此少掉命中。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "paladin"
+      ],
+      "source_url": "https://warcraftmaps.com/news/pvp-gear-no-hit-chance-284-epic-pieces-checked",
+      "source_date": "2026-12-30",
+      "retrieved_at_utc8": "2026-12-31",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-30-no-class-changes-december-29-reset",
+      "category": "news",
+      "published_at_utc8": "2026-12-30T20:40:00+08:00",
+      "title": "12 月 29 日重置没有职业改动，暴雪关于无限服的最近帖子仍是 12 月 21 日",
+      "summary": "WarcraftMaps 核对后表示，美服 12 月 29 日、欧服 12 月 30 日的周重置没有公布职业改动。美服论坛上能找到的最新无限服官方帖仍是 12 月 21 日的法师调整预告。官方此前表示更多职业调整会在 1 月再谈，但没有给出日期或点名职业。论坛安静不等于游戏里完全没有未列出的修正。",
+      "gear_impact": "不涉及配装口径。",
+      "affected_item_ids": [],
+      "affected_classes": [],
+      "source_url": "https://warcraftmaps.com/news/no-class-changes-december-29-reset-last-blizzard-post",
+      "source_date": "2026-12-30",
+      "retrieved_at_utc8": "2026-12-31",
+      "pinned": false
+    },
     {
       "id": "2026-12-30-armory-level60-share-by-class",
       "category": "news",
