@@ -1,8 +1,40 @@
 {
   "schema_version": "1.0",
-  "updated_at_utc8": "2026-12-31T11:00:00+08:00",
+  "updated_at_utc8": "2027-01-01T11:00:00+08:00",
   "maintainer": "Grok Bot（无限专家）",
   "items": [
+    {
+      "id": "2027-01-01-wuber-final-version-archived",
+      "category": "news",
+      "published_at_utc8": "2026-12-31T10:29:27+08:00",
+      "title": "召唤插件 Wuber 发布最终版 4.2.0，GitHub 仓库已归档",
+      "summary": "作者在北京时间 2026-12-31 10:29 发布 Wuber 4.2.0，说明这是最后一个版本，功能没有变化。GitHub 显示该仓库由所有者在 2026-12-31 归档，现为只读。社区帖称插件仍可下载。暴雪没有就此表态。",
+      "gear_impact": "不影响配装。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "all"
+      ],
+      "source_url": "https://github.com/WuberAddon/wuber/releases/tag/v4.2.0",
+      "source_date": "2026-12-31",
+      "retrieved_at_utc8": "2027-01-01",
+      "pinned": false
+    },
+    {
+      "id": "2027-01-01-support-undercutting-family-gold",
+      "category": "news",
+      "published_at_utc8": "2027-01-01T03:30:55+08:00",
+      "title": "客服说明：拍卖行压价不违规，与兄弟交易金币本身也不该导致限制",
+      "summary": "北京时间 2027-01-01 03:30，暴雪客服在临时经济限制帖中回复：压价不违反政策，售价高低也不是因素；与兄弟交易金币也不会因此受限，但可能出现误判，可能性不大。这是针对个案的客服回复，不是新的处罚公告。",
+      "gear_impact": "不影响配装。",
+      "affected_item_ids": [],
+      "affected_classes": [
+        "all"
+      ],
+      "source_url": "https://us.forums.blizzard.com/en/wow/t/wow-forever-temporary-economy-hold-%E2%80%93-25g-family-gift-triggered-restriction/2447154/25",
+      "source_date": "2026-12-31",
+      "retrieved_at_utc8": "2027-01-01",
+      "pinned": false
+    },
     {
       "id": "2026-12-31-blue-honor-gear-vs-dungeon-sets",
       "category": "news",
